@@ -1,2 +1,7 @@
 [Introduction](https://github.com/de-Bivort-Lab/margo/wiki)<br/>
-[Outputs](https://github.com/de-Bivort-Lab/margo/wiki/Outputs)
+[Experiment Setup](https://github.com/de-Bivort-Lab/margo/wiki/Experiment Setup)<br/>
+[Outputs](https://github.com/de-Bivort-Lab/margo/wiki/Outputs)<br/>
+[Options and Parameters](https://github.com/de-Bivort-Lab/margo/wiki/Options)<br/>
+[Hardware](https://github.com/de-Bivort-Lab/margo/wiki/Hardware)<br/>
+[Offline Tracking](https://github.com/de-Bivort-Lab/margo/wiki/Offline Tracking)<br/>
+[Custom Experiments](https://github.com/de-Bivort-Lab/margo/wiki/Custom Experiments)<br/>
