@@ -26,7 +26,7 @@ data fields:
 </p>
 
 | Name | Description | Dimensions | Data Type | Default Output |
-|------|-------------|--------|---------|-----------|-------|
+|------|-------------|--------|---------|-----------|
 | Centroid | centroid (x,y) of each object in each frame weighted by the luminance of each pixel in the background subtraction image | N x 2 x M | Single | Yes |
 | Time | time stamps recorded as the interframe interval in seconds between the previous frame and the current frame | N x 1 | Single | Yes |
 | Dropped Frames | status (true/false) of whether or not each trace was assigned a centroid in each frame | N x M | Logical | Yes |
