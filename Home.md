@@ -5,6 +5,13 @@
    - [Prerequisites](#prerequisites)
 2. [Quickstart Guide](#quickstart-guide)
 3. [Overview](#overview)
+   - [Tracking modes](#tracking-modes)
+   - [Data Output](#data-outputs)
+   - [Hardware](#hardware)
+4. [Experimental workflow](#experimental-workflow)
+   - [Video Input](#select-video-input)
+   - [Define ROIs](#define-rois)
+   - [Initialize Background](#initialize-background-reference-image)
 
 ## Installation
 
