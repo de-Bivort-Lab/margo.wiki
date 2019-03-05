@@ -40,7 +40,6 @@ data fields:
 | Radius | radial position (0-1) of each object in each frame, equivalent to the normalized radial polar coordinate relative to the ROI center | N x M | Single | No |
 | Four-Quadrant Arctangent | angle (radians) between each object and the center of its ROI in each frame (-&pi to &pi), equivalent to the angular polar coordinate relative to the ROI. Reported angles are relative to the positive x-axis with the center of the ROI defined as the origin. | N x M | Single | No |
 | Video Index | status (true/false) of whether or not video data from each frame was sampled for output video file | N x 1 | Logical | No |
-||||||
 
 
 
@@ -128,7 +127,6 @@ RawDataFields and RawDataMaps used to access data from binary raw data files suc
 |centroid|RawDataMap object for tracking centroid data (num frames x 2 x num ROIs) |map, path, precision, fID, dimension|
 |time|RawDataMap object for inter-frame interval (sec) data (num frames x 1)|map, path, precision, fID, dimension|
 |dropped_frames|RawDataMap object for which objects were tracked in each frame (num frames x num ROIs)|map, path, precision, fID, dimension|
-||||
 
 <p style="margin-bottom: 50px"></p>
 
@@ -161,7 +159,6 @@ Struct of meta data for the experiment such as ROI data, label info, background 
 |treatment|string: experimental condition or treatment of the first labeled group|none|
 |video|struct: video reader object for video file input and associated meta data||
 |vignette|struct: vignette subtraction image and other vignette correction meta data| im, mode|
-||||
 
 <p style="margin-bottom: 50px"></p>
 
@@ -177,7 +174,6 @@ Struct of hardware devices detected by MARGO and available configurations.
 |COM|struct: serial COM objects, COM ports, and associated parameters | aux, light, ports||light| struct: illumination panel light levels| infrared, white|
 |projector|struct: displays detected through psychtoolbox and associated parameters|reg_params, Fx, Fy|
 |screen| struct: psychtoolbox parameters for the active display| ifi, screenNumber, vbl, waitframes, window, windowRect, xCenter, yCenter|
-||||
 
 <p style="margin-bottom: 50px"></p>
 
@@ -219,7 +215,6 @@ Struct of hardware devices detected by MARGO and available configurations.
 |units| distance unit of measurement | millimeters, pixels|
 |vignette_sigma| standard deviation of vignette correction gaussian | numeric constant|
 |vignette_weight| vignette correction gaussian weight | numeric constant (0-1)|
-|||
 
 ### Auto-processed centroid features
 
