@@ -12,6 +12,7 @@
    - [Video Input](#select-video-input)
    - [Define ROIs](#define-rois)
    - [Initialize Background](#initialize-background-reference-image)
+5. [Optimizing MARGO](#optimizing-margo)
 
 ## Installation
 
