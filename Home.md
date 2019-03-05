@@ -3,6 +3,7 @@
 ### Contents
 1. [Installation](#installation)
    - [Prerequisites](#prerequisites)
+   - [MARGO installation](#margo-installation)
 2. [Quickstart Guide](#quickstart-guide)
 3. [Overview](#overview)
    - [Tracking modes](#tracking-modes)
@@ -26,7 +27,7 @@ For best results, use MARGO with **MATLAB 2016b** or newer. MARGO but has genera
 
 MARGO requires on [Psychtoolbox 3](http://psychtoolbox.org/) for support of external displays.
 
-**MARGO installation**
+### MARGO installation
 
 The MARGO repository can be cloned via the github UI by downloading and extracting a zip file (*Clone or Download* > *Download ZIP*) or via the git command line API with the following command:
 ```
