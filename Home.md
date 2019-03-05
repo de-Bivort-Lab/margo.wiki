@@ -51,7 +51,7 @@ pathtool
 We recommend that new users read about MARGO's [experimental workflow](##experimental-workflow) and follow the sample video tutorial included in this documentation for more complete instructions on getting started in MARGO.
 
 <figure style="text-align: center">
-    <img src="images/quickstart/quick_start_guide.svg" style="width: 95%"/>
+    <img src="images/quickstart/quick_start_guide.png" style="width: 95%"/>
     <figcaption class="center_cap" style="text-align: center">
     </figcaption>
 </figure>
