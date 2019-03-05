@@ -1,2 +1,3 @@
-[Introduction](home.md)</br>
+[Introduction](home.md)
+
 [Outputs](Outputs.md)
