@@ -57,7 +57,6 @@ We recommend that new users read about MARGO's [experimental workflow](##experim
 </figure>
 
 ## Overview
---------
 
 MARGO is a MATLAB-based software package for real-time, high-throughput
 tracking of animals. Rapid tracking and identity sorting in real-time
