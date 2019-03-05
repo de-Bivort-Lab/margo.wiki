@@ -4,4 +4,4 @@
 [Options and Parameters](https://github.com/de-Bivort-Lab/margo/wiki/Options)<br/>
 [Hardware](https://github.com/de-Bivort-Lab/margo/wiki/Hardware)<br/>
 [Offline Tracking](https://github.com/de-Bivort-Lab/margo/wiki/Offline Tracking)<br/>
-[Custom Experiments](https://github.com/de-Bivort-Lab/margo/wiki/Custom Experiments)<br/>
+[Custom Experiments](https://github.com/de-Bivort-Lab/margo/wiki/Custom Experiments)
