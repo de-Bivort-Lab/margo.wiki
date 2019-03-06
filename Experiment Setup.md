@@ -1,13 +1,9 @@
-# Starting a New Experiment
+# Setup Details
 
-Before running any experiment, MARGO must go through a simple setup that
-follows the workflow shown in fig. 1. MARGO's user interface enforces
+This section provides additional details on the individual steps in the experiment setup process to . MARGO's user interface enforces
 this workflow by progressively enabling downstream controls as each
 sequential step is completed. To access the next step in the workflow,
-the user must complete the preceding step. Keep in mind that [loading a
-custom profile](#saveprofile) will allow many of these steps to be
-skipped and substantially reduce the time needed to setup a new
-experiment.
+the user must complete the preceding step. Loading settings from a saved *ExperimentData* object allows users to bypass much of the experiment setup.
 
 ## Confirm camera and camera mode
 

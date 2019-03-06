@@ -96,7 +96,7 @@ would otherwise be rate-limiting. MARGO offers additional utility through GUI-ba
 - external displays
 - serial COM devices
 
-## Experimental workflow
+## Starting a new experiment
 ---------------------
 
 Every experiment conducted in MARGO follows the same fundamental
@@ -104,7 +104,7 @@ workflow to ensure that the software assign regions of interest,
 separates the interesting parts of the image from background, and
 filters out noise in the image that would otherwise cause errors in centroid estimation. Before recording data, the user must:
 
-1.  Select and confirm videop input source (camera/video file)
+1.  Select and confirm video input source (camera/video file)
 
 2.  Automatically or manually set ROIs
 
