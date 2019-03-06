@@ -62,12 +62,9 @@ Automatic detection mode works by finding bright regions of the image that are a
 detection are backlit, transparent areas separated by opaque areas in
 between.
 
-<figure style="text-align: center; margin-top: 50px; margin-bottom: 50px">
-    <img src="images/svg_converts/circular_arenas.svg" style=" width: 70%">
-    <figcaption style="text-align: left; margin: 15px 30px 20px 30px">
-
-    </figcaption>
-</figure>
+<p align="center">
+    <img src="images/svg_converts/circular_arenas.svg" width="70">
+</p>
 <p align="center">
    Sample arenas for automatic ROI detection. Arena floors are constructed of sanded clear acrylic, separated by 
    black acrylic.
@@ -85,7 +82,7 @@ anything with stereotyped dimensions. Wellplates of any dimensions make
 ideal behavioral arenas for grid mode detection.
 
 <p align="center">
-    <img src="images/svg_converts/housing_plate.svg" width="60">      
+    <img src="images/svg_converts/housing_plate.svg">      
 </p>
 <p align="center">
    Sample arenas for grid detection.
