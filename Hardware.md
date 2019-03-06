@@ -1,6 +1,25 @@
-# Hardware Setup
+## Contents
 
-## Tracking box
+1. [Tracking Box](#confirm-camera-and-camera-mode)
+2. [Individual Behavioral Arenas](#roi-detection)
+   - [Arenas for automatic ROI definition](#arenas-for-auto-roi-definition)
+   - [Arenas for grid ROI definition](#arenas-for-grid-roi-definition)
+3. [Illumination](#illumination)
+4. [Camera Configuration](#noise-profiling)
+   - [Camera detection](#camera-detection)
+   - [Camera modes](#camera-modes)
+   - [Camera settings](#camera-settings)
+5. [Experiment Settings](#experiment-settings)
+   - [Select experiment](#select-experiment)
+   - [Parameters](#parameters)
+   - [Labels](#labels)
+   - [Save Path](#save-path)
+6. [Save Settings](#save-settings)
+
+
+<br/>
+
+## Tracking Box
 
 Many of the challenges in achieving robust tracking over long time
 scales that would be very difficult to solve by adjusting parameters in
@@ -31,7 +50,9 @@ floor of the arenas themselves to diffuse the light source. Having a
 sanded or matte finish on all surfaces inside of the tracking box can
 also help reduce reflections and glares inside the box.
 
-## Individual behavioral arenas
+<br/>
+
+## Individual Behavioral Arenas
 
 The choice of behavioral arenas depends on which of MARGO's two ROI detect modes are used: 
 
@@ -47,6 +68,8 @@ between.
         Sample arenas for automatic ROI detection. Arena floors are constructed of sanded clear acrylic, separated by black acrylic.
     </figcaption>
 </figure>
+
+<br/>
 
 ### Arenas for grid ROI definition
 
@@ -64,6 +87,8 @@ ideal behavioral arenas for grid mode detection.
     </figcaption>
 </figure>
 
+<br/>
+
 ## Illumination
 
 Quality illumination is a prerequisite for high-quality tracking. An
@@ -79,7 +104,9 @@ reducing sensitivity of the tracking to perturbation by most external
 light sources and allowing for independent control of
 visible light sources to deliver stimuli not visible to the camera. LCD backlight panels and [edge-lit two channel light panels](https://www.knema.com/edge-lit-led-panels.html) are examples of good illumination sources.
 
-## Camera configuration
+<br/>
+
+## Camera Configuration
 
 The appropriate configuration for your camera will largely depend on your particular experiment. Camera customization features are accessible under the "Hardware" menu bar. But before configuring the camera in MARGO, ensure that the camera and camera lens
 are properly setup for tracking. The following are good guidelines for configuring your camera:
@@ -89,6 +116,8 @@ are properly setup for tracking. The following are good guidelines for configuri
 -   Lens focused on ROIs
 
 -   Camera rigidly fixed to a camera mount
+
+<br/>
 
 ### Camera detection
 
@@ -103,6 +132,8 @@ Once the camera adaptors are installed, a list of available cameras and
 camera modes should auto-populate upon launching MARGO. The list
 available cameras can be refreshed under the hardware menubar.
 
+<br/>
+
 ### Camera modes
 
 MARGO will automatically detect available camera modes for operating at
@@ -111,6 +142,8 @@ designed to work with 8-bit color depth because most tracking operations
 are performed on binary images. It is also strongly recommended that
 monochromatic cameras are used. By default, MARGO only tracks the green
 color channel of RGB images.
+
+<br/>
 
 ### Camera settings
 

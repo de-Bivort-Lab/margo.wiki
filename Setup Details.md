@@ -1,9 +1,28 @@
-# Setup Details
+## Contents
+
+1. [Confirm Camera and Mode](#confirm-camera-and-camera-mode)
+2. [ROI detection](#roi-detection)
+   - [Auto mode](#auto-mode)
+   - [Grid mode](#grid-mode)
+3. [Background Referencing](#background-referencing)
+4. [Noise Profiling](#noise-profiling)
+5. [Experiment Settings](#experiment-settings)
+   - [Select experiment](#select-experiment)
+   - [Parameters](#parameters)
+   - [Labels](#labels)
+   - [Save Path](#save-path)
+6. [Save Settings](#save-settings)
+
+<br/>
+
+## Overview
 
 This section provides additional details on the individual steps in the experiment setup process to . MARGO's user interface enforces
 this workflow by progressively enabling downstream controls as each
 sequential step is completed. To access the next step in the workflow,
 the user must complete the preceding step. Loading settings from a saved *ExperimentData* object allows users to bypass much of the experiment setup.
+
+<br/>
 
 ## Confirm camera and camera mode
 
@@ -17,6 +36,7 @@ in the downstream steps can be sensitive to changes in exposure, shutter
 speed, and gain, it is strongly recommended that these settings are
 [manually configured](#camsettings) before continuing.
 
+<br/>
 
 ## ROI detection
 
@@ -36,7 +56,9 @@ conditions but requires the user to draw and position one or more ROI
 grids over the image. ROI detection modes can be switched under
 *Tracking* > *tracking parameters* > *ROI detection*.
 
-**auto mode**
+<br/>
+
+**Auto mode**
 
 Automatic ROI detection works by finding a threshold value that
 separates bright regions of the image from a dark background. Before
@@ -78,7 +100,9 @@ records vertical asymmetry of ROIs. In a Y-shaped arena, recording the
 orientation makes it easy to infer endpoints of the maze
 arms.](images/Starting a New Experiment/ymaze_96mazes_isometric.pdf){width="85%"}
 
-**grid mode**
+<br/>
+
+**Grid mode**
 
 Grid mode ROI detection avoids the need for using imaging tricks to
 assign ROIs but requires a little user input to make assignments. This
@@ -107,6 +131,8 @@ editing grids, select *Accept* to save the ROI positions.
         ROI grid for on a multiwell plate. Grid lines define the bounds that each object can be tracked in.
     </figcaption>
 </figure>
+
+<br/>
 
 ## Background referencing
 
@@ -139,6 +165,8 @@ threshold slider to set the reference image. *Note:* Rougly half or more
 of the ROIs at green should be sufficient to proceed to sampling noise
 statitics.
 
+<br/>
+
 ## Noise profiling
 
 Difference imaging is extremely sensitive to even minor changes between
@@ -167,11 +195,15 @@ sensitive to noise during tracking. Noise sampling tips:
     threshold during sampling if noise threshold reference reset is
     constantly triggered during tracking
 
-Experiment settings
+<br/>
+
+## Experiment settings
 
 With the tracking setup complete, all that remains is to select the
 experiment to be run and, if necessary adjust a few settings before
 beginning tracking.
+
+<br/>
 
 ### select experiment
 
@@ -187,6 +219,8 @@ a list of pre-defined protocols. More detailed explanations of the
 pre-defined experiments in MARGO see the [original MARGO
 publication](https://www.google.com).
 
+<br/>
+
 ### parameters
 
 If necessary, adjust the duration of tracking in hours, the number of
@@ -195,6 +229,8 @@ collect per ROI. Depending on the selected experiment, additional
 customizable may be available under *experiment parameters*. Keep in
 mind not all protocols, including *Basic Tracking* will have any
 additional parameters to adjust.
+
+<br/>
 
 ### labels
 
@@ -206,12 +242,16 @@ range or ROIs the label applies to, fill in the labels, and select
 *Accept*. Distinct categories can be entered in subsequent rows. *Note:*
 MARGO will auto-generate a file label from the first row of entries.
 
+<br/>
+
 ### save path
 
 Browse to a parent directory for the MARGO output. MARGO will
 auto-generate a new directory within the chosen save path with the time
 stamp and label information for the experiment where it will save all
 raw and processed data.
+
+<br/>
 
 ### Saving settings
 

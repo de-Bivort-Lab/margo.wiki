@@ -1,4 +1,23 @@
-# Data Output
+## Contents
+
+1. [Overview](#overview)
+2. [Raw data](#raw-data)
+3. [ExperimentData Object (expmt)](#experimentdata-object-expmt)
+   - [Meta data](#experiment-meta-data)
+   - [Memory mapped raw data](#memory-mapped-raw-data)
+   - [Subfields](#experimentdata-subfield-details)
+      - [Raw Data (expmt.data)](#raw-data-expmt.data)
+      - [Meta Data (expmt.meta)](#meta-data-expmt.meta)
+      - [Hardware (expmt.hardware)](#hardware-expmt.hardware)
+      - [Parameters (expmt.parameters)](#parameters-expmt.parameters)
+   - [Auto-processed Centroid Features](#auto-processed-centroid-features)
+4. [Running Analysis](#running-analysis)
+5. [Figures](#figures)
+   - [Raw trace browser](#raw-trace-browser)
+
+<br/>
+
+## Overview
 
 Data is output from MARGO in three phases. Once the play button is
 pushed, MARGO generates and saves a .mat file with all meta data during
@@ -6,6 +25,8 @@ initialization of the experiment. During tracking, MARGO writes raw data
 fields to the hard drive. Once tracking is finished, a round of
 protocol-specific, automatic data processing is performed to calculate
 metrics for higher level features of the raw data.
+
+<br/>
 
 ## Raw data
 
@@ -21,7 +42,7 @@ data fields:
     <u>Name-Value pairs for analyze_multiFile</u>
 </p>
 <p style="text-align: center; margin-top: 0px; margin-bottom: 30px">
-    N = number of frames</br>
+    N = number of frames<br/>
     M = number of ROIs
 </p>
 
@@ -41,7 +62,7 @@ data fields:
 | Four-Quadrant Arctangent | angle (radians) between each object and the center of its ROI in each frame (-&pi to &pi), equivalent to the angular polar coordinate relative to the ROI. Reported angles are relative to the positive x-axis with the center of the ROI defined as the origin. | N x M | Single | No |
 | Video Index | status (true/false) of whether or not video data from each frame was sampled for output video file | N x 1 | Logical | No |
 
-
+<br/>
 
 ## The ExperimentData object (expmt)
 
@@ -64,6 +85,8 @@ ExperimentData contains four core properties:
 See the expmt [subfield tables](#experimentdata-subfield-details) for a complete details of the contents of
 the ExperimentData object.
 
+<br/>
+
 ### Experiment meta data
 
 All meta data from the experiment is saved to the master data container
@@ -78,6 +101,8 @@ following meta data:
 -   imaging noise statistics
 -   raw data file paths, format, and dimensions
 -   protocol specific parameters
+
+<br/>
 
 ### Memory mapped raw data
 
@@ -114,6 +139,8 @@ x = expmt.data.centroid.raw(:, 1, 10);
 y = expmt.data.centroid.raw(:, 2, 10);
 ```
 
+<br/>
+
 ### ExperimentData subfield details
 
 #### Raw Data (expmt.data)
@@ -128,8 +155,7 @@ RawDataFields and RawDataMaps used to access data from binary raw data files suc
 |time|RawDataMap object for inter-frame interval (sec) data (num frames x 1)|map, path, precision, fID, dimension|
 |dropped_frames|RawDataMap object for which objects were tracked in each frame (num frames x num ROIs)|map, path, precision, fID, dimension|
 
-<p style="margin-bottom: 50px"></p>
-
+<br/>
 
 #### Meta Data (expmt.meta)
 
@@ -160,11 +186,11 @@ Struct of meta data for the experiment such as ROI data, label info, background 
 |video|struct: video reader object for video file input and associated meta data||
 |vignette|struct: vignette subtraction image and other vignette correction meta data| im, mode|
 
-<p style="margin-bottom: 50px"></p>
+
+<br/>
+
 
 #### Hardware (expmt.hardware)
-
-<p style="margin-bottom: 30px"></p>
 
 Struct of hardware devices detected by MARGO and available configurations.
 
@@ -175,11 +201,9 @@ Struct of hardware devices detected by MARGO and available configurations.
 |projector|struct: displays detected through psychtoolbox and associated parameters|reg_params, Fx, Fy|
 |screen| struct: psychtoolbox parameters for the active display| ifi, screenNumber, vbl, waitframes, window, windowRect, xCenter, yCenter|
 
-<p style="margin-bottom: 50px"></p>
+<br/>
 
 #### Parameters (expmt.parameters)
-
-<p style="margin-bottom: 30px"></p>
 
 |Field|Description|Values|
 |---|---|---|
@@ -216,6 +240,8 @@ Struct of hardware devices detected by MARGO and available configurations.
 |vignette_sigma| standard deviation of vignette correction gaussian | numeric constant|
 |vignette_weight| vignette correction gaussian weight | numeric constant (0-1)|
 
+<br/>
+
 ### Auto-processed centroid features
 
 When tracking is finished, MARGO can be configured to run a
@@ -224,6 +250,8 @@ or analysis. All tracking protocols in MARGO minimally record centroid
 position and inter-frame interval. As examples of higher level features,
 MARGO uses post-processing to generate measures of: *individual
 activity*, *locomotor handedness*, and *stimulus evoked behaviors*.
+
+<br/>
 
 ## Running Analysis
 
@@ -269,6 +297,8 @@ to customize the analysis:
 | AreaThresh | Toggles calculating individual area thresh for parsing floor/ceiling bouts | true, false | false | binary
 
 
+<br/>
+
 ## Figures
 
 Depending on the selected tracking protocol, MARGO may output figures
@@ -276,6 +306,8 @@ during post-processing. All figures are saved to an auto-generated
 *figures* directory under the user specified save location. The figure
 directory is saved to *expmt.meta.path.fig* in the master data
 container.
+
+<br/>
 
 ### Raw Trace Browser
 
