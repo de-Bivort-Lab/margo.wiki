@@ -65,9 +65,13 @@ between.
 <figure style="text-align: center; margin-top: 50px; margin-bottom: 50px">
     <img src="images/svg_converts/circular_arenas.svg" style=" width: 70%">
     <figcaption style="text-align: left; margin: 15px 30px 20px 30px">
-        Sample arenas for automatic ROI detection. Arena floors are constructed of sanded clear acrylic, separated by black acrylic.
+
     </figcaption>
 </figure>
+<p align="center">
+   Sample arenas for automatic ROI detection. Arena floors are constructed of sanded clear acrylic, separated by 
+   black acrylic.
+</p>
 
 <br/>
 
