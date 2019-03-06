@@ -5,5 +5,4 @@
 [Data Outputs](https://github.com/de-Bivort-Lab/margo/wiki/Data-Outputs)<br/>
 [Options and Parameters](https://github.com/de-Bivort-Lab/margo/wiki/Options-and-Parameters)<br/>
 [Hardware](https://github.com/de-Bivort-Lab/margo/wiki/Hardware)<br/>
-[Offline Tracking](https://github.com/de-Bivort-Lab/margo/wiki/Offline-Tracking)<br/>
 [Custom Experiments](https://github.com/de-Bivort-Lab/margo/wiki/Custom-Experiments)<br/>
