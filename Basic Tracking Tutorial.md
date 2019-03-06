@@ -25,156 +25,210 @@ This tutorial will use the following sample video to demonstrate basic setup, pa
 
  ## Setting video input
 
+<p>
  1. Switch the image input source to *video*
+ </p>
 
-<figure style="text-align: left; margin: 20px 40px 35px">
+<figure style="text-align: left">
     <img src="images/setup_tutorial/video_input.png">
-</figure>
+    </br>     </br> </figure>
 
+<p>
  2. Click *select files* and browse to the sample video provided
+ </p>
 
-<figure style="text-align: left; margin: 20px 40px 35px">
+<figure style="text-align: left">
     <img src="images/setup_tutorial/video_panel.png">
-</figure>
+    </br>     </br> </figure>
 
+<p>
 3. Preview the video file by clicking *Start Preview*
+</p>
 
-<figure style="text-align: left; margin: 20px 40px 35px">
+<figure style="text-align: left">
     <img src="images/setup_tutorial/basic_tracking_sample.gif">
-</figure>
+    </br>     </br> </figure>
 
 ## Detect ROIs
 
+<p>
 1. Initiate ROI detection by clicking *Detect ROIs*
+</br></br>  
+</p>
 
+<p>
 2. Click and drag a rectangle in the preview window to place a new ROI grid
+</br></br>  
+</p>
 
+<p>
 3. Edit the number of rows and columns to match the dimensions of the arenas (6 x 8)
+</br></br>  
+</p>
 
+<p>
 4. If necessary, adjust the positions of the individual grid corners
+</br></br>  
+</p>
 
-<figure style="text-align: left; margin: 20px 40px 35px">
+
+<figure style="text-align: left">
     <img src="images/setup_tutorial/grid_roi_detection.gif">
-</figure>
+    </br>     </br> </figure>
 
 ## Manually edit ROIs (optional)
 
 Through the manual ROI editing option, we can add and remove ROIs. Inspection of the sample video shows that the flies in ROIs #28 and #35 never move over the duration of the video. To remove these ROIs from the tracking:
 
+<p style="text-align: left">
 1. Open the menual ROI editing utility by selecting *Options* > *edit ROIs*
+</p>
 
-<figure style="text-align: left; margin: 20px 40px 35px">
+<figure style="text-align: left">
     <img src="images/setup_tutorial/select_edit_rois.png">
-</figure>
+    </br>     </br> </figure>
 
+<p style="text-align: left">
 2. Right click on the target ROIs to remove them. Press the *Enter* key when finished to close ROI editing.
+</p>
 
-<figure style="text-align: left; margin: 20px 40px 35px">
+<figure style="text-align: left;">
     <img src="images/setup_tutorial/roi_editing.gif">
-</figure>
+    </br>     </br> </figure>
 
 ## Initialize Reference
 
-<p style="text-align: left; padding: 60px 0px 35px">
+<p style="text-align: left">
     1. Initialize background referencing by clicking <i>Initialize Reference</i>
 </p>
 
-<figure style="text-align: left; margin: 20px 40px 35px">
+<figure style="text-align: left;">
     <img src="images/setup_tutorial/click_initialize_ref.png">
-</figure>
+    </br>     </br> </figure>
 
+<p style="text-align: left">
 2. By default, the image preview will show the current background reference image. Switch the display mode to *threshold* to view the thresholded background subtraction image.
+</p>
 
-<figure style="text-align: left; margin: 20px 40px 35px">
+<figure style="text-align: left;">
     <img src="images/setup_tutorial/switch_display_thresh.png">
-</figure>
+    </br>     </br> </figure>
 
+<p style="text-align: left">
 3. Adjust the *Tracking Threshold* slider until a small amount background pixel noise remains. Low levels of background noise can easily be filtered out through by adjust the minimum blob size. Setting the tracking threshold as low as possible ensures that the tracked objects are as large as possible.
+</p>
 
-<figure style="text-align: left; margin: 20px 40px 35px">
+<figure style="text-align: left">
     <img src="images/setup_tutorial/adjust_tracking_threshold.gif">
-</figure>
+    </br>     </br> </figure>
 
+<p style="text-align: left">
 4. Overlay trace IDs and use the *Display* menu to view to inspect the background reference image as it develops (optional).
+</p>
 
-<figure style="text-align: left; margin: 20px 40px 35px">
+<figure style="text-align: left">
     <img src="images/setup_tutorial/centroid_numbers.gif">
-</figure>
+    </br>     </br> </figure>
 
+<p style="text-align: left">
 5. Accept the background reference image by clicking *Accept* next to the tracking threshold slider
+</p>
 
-<figure style="text-align: left; margin: 20px 40px 35px">
+<figure style="text-align: left">
     <img src="images/setup_tutorial/accept_tracking_threshold.png">
-</figure>
+    </br>     </br> </figure>
 
 ## Sample Tracking
 
+<p style="text-align: left">
 1. Initialize above threshold pixel distribution sampling by clicking *Sample Tracking*
+</p>
 
-<figure style="text-align: left; margin: 20px 40px 35px">
+<figure style="text-align: left">
     <img src="images/setup_tutorial/click_sample_tracking.png">
-</figure>
+    </br>     </br> </figure>
 
+<p style="text-align: left">
 2. By default, the thresholded background subtraction image is sampled across 100 frames. Once the sampling is complete, the *Experiment* control panel will be enabled.
+</p>
 
-<figure style="text-align: left; margin: 20px 40px 35px">
+<figure style="text-align: left">
     <img src="images/setup_tutorial/sample_tracking.gif">
-</figure>
+    </br>     </br> </figure>
 
 ## Set mm unit conversion (optional)
 
 By default MARGO will measure distances in pixels. By measuring the pixel length of an object with a known length in mm, we can create a mm per pixel unit conversion factor.
 
+<p style="text-align: left">
 1. Open the *distance scale* utility under the *Options* menu
+</p>
 
-<figure style="text-align: left; margin: 20px 40px 35px">
+<figure style="text-align: left">
     <img src="images/setup_tutorial/select_distance_options.png">
-</figure>
+    </br>     </br> </figure>
 
+<p style="text-align: left">
 2. In the distance scale dialog, set the *target size* parameter to the diameter of one of the arenas (28mm) and click *Draw new line* to initialize the measurement.
+</p>
 
-<figure style="text-align: left; margin: 20px 40px 35px">
+<figure style="text-align: left">
     <img src="images/setup_tutorial/draw_new_line.png">
-</figure>
+    </br>     </br> </figure>
 
+<p style="text-align: left">
 3. Click and drag in the preview window along the diameter of an arena to place a new line. Adjust the line end points if necessary.
+</p>
 
-<figure style="text-align: left; margin: 20px 40px 35px">
+<figure style="text-align: left">
     <img src="images/setup_tutorial/roi_measurement.png">
-</figure>
+    </br>     </br> </figure>
 
+<p style="text-align: left">
 4. Close the *distance scale* utility to accept the measurement. Setting the unit conversion will automatically convert distance parameters from pixels to mm and area parameters from pixels<sup>2</sup> to mm<sup>2</sup> (e.g. blob min/max area should change from 5/150 pixels<sup>2</sup> to ~0.65/12mm<sup>2</sup>).
+</p>
 
 ## Set experiment options
 
+<p style="text-align: left">
 1. Set labels for the ROIs information by clicking *Enter Labels*
+</p>
 
-<figure style="text-align: left; margin: 20px 40px 35px">
+<figure style="text-align: left">
     <img src="images/setup_tutorial/click_enter_labels.png">
-</figure>
+    </br>     </br> </figure>
 
+<p style="text-align: left">
 2. Label the flies in the first half of the ROIs as *female* and the second half as *male*
+</p>
 
-<figure style="text-align: left; margin: 20px 40px 35px">
+<figure style="text-align: left">
     <img src="images/setup_tutorial/labels_utility.png">
-</figure>
+    </br>     </br> </figure>
 
+<p style="text-align: left">
 3. Set the save directory by clicking *Select Save Location*
+</p>
 
-<figure style="text-align: left; margin: 20px 40px 35px">
+<figure style="text-align: left">
     <img src="images/setup_tutorial/click_save_path.png">
-</figure>
+    </br>     </br> </figure>
 
 ## Start tracking
 
+<p style="text-align: left">
 1. Click the play button to initiate tracking
+</br>
+</p>
 
-<figure style="text-align: left; margin: 20px 40px 35px">
+<figure style="text-align: left">
     <img src="images/setup_tutorial/expmt_control_panel.png">
-</figure>
+    </br>     </br> </figure>
 
+<p style="text-align: left">
 2. Wait for tracking to complete. Preview window display mode and tracking parameters can be adjusted in during tracking. Tracking can be terminated early by selecting the stop button, at which point the tracking data can be saved or deleted.
+</p>
 
-<figure style="text-align: left; margin: 20px 40px 35px">
+<figure style="text-align: left">
     <img src="images/setup_tutorial/start_tracking.gif">
-</figure>
+    </br>     </br> </figure>
