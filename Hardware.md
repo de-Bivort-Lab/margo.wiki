@@ -35,7 +35,7 @@ We recommend tracking setups with the following features:
 3. bright, diffuse illumination source
 
 <figure style="text-align: center; margin-top: 50px; margin-bottom: 50px">
-    <img src="images/svg_converts/behavioral_box_isometric_painted_labels.svg" style=" width: 50%">
+    <img align="center" src="images/svg_converts/behavioral_box_isometric_painted_labels.svg" style=" width: 50%">
     <figcaption style="text-align: left; margin: 15px 30px 20px 30px">
         Sample tracking platform constructed from aluminum
         rails and acrylic plastic. Backlit behavioral arenas and opaque walls
