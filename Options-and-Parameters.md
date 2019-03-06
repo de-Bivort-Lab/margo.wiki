@@ -195,8 +195,6 @@ For more accurate calibration, ensure the following:
 
 -   camera is calibrated to correct for fisheye lens distortion
 
-<br/>
-
 ## Camera calibration
 
 Camera parameter objects output by MATLAB's [camera calibrator
@@ -210,8 +208,6 @@ automatically look for camera parameter objects in the specified
 directory upon initialization. Once the camera parameter object is
 exported and saved, toggle calibration under *Hardware* > *camera* >
 *use calibration*.
-
-<br/>
 
 ## Vignette correction
 
@@ -280,6 +276,8 @@ programs for independent validation of traces. We find that videos can generally
     <figcaption class="center_cap" style="text-align: left">
     </figcaption>
 </figure>
+
+<br/>
 
 ## Tracking performance
 
