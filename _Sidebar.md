@@ -1,7 +1,7 @@
 # Wiki Contents
 [Introduction](https://github.com/de-Bivort-Lab/margo/wiki)<br/>
-[Tracking Tutorial](https://github.com/de-Bivort-Lab/margo/wiki)<br/>
-[Experiment Setup](https://github.com/de-Bivort-Lab/margo/wiki/Basic-Tracking-Tutorial)<br/>
+[Tracking Tutorial](https://github.com/de-Bivort-Lab/margo/Basic-Tracking-Tutorial)<br/>
+[Experiment Setup](https://github.com/de-Bivort-Lab/margo/wiki/Experiment-Setup)<br/>
 [Outputs](https://github.com/de-Bivort-Lab/margo/wiki/Outputs)<br/>
 [Options and Parameters](https://github.com/de-Bivort-Lab/margo/wiki/Options)<br/>
 [Hardware](https://github.com/de-Bivort-Lab/margo/wiki/Hardware)<br/>
