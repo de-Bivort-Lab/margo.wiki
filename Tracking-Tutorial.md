@@ -45,8 +45,6 @@ This tutorial will use the following sample video to demonstrate basic setup, pa
     <img src="images/setup_tutorial/basic_tracking_sample.gif">
     <br/>     <br/> </figure>
 
-![test](#images/setup_tutorial/basic_tracking_sample.gif)
-
 ## Detect ROIs
 
 <p>
