@@ -75,7 +75,9 @@ Through the manual ROI editing option, we can add and remove ROIs. Inspection of
 
 ## Initialize Reference
 
-1. Initialize background referencing by clicking *Initialize Reference*
+<p style="text-align: left; margin: 20px 0px 35px">
+    1. Initialize background referencing by clicking <i>Initialize Reference</i>
+</p>
 
 <figure style="text-align: left; margin: 20px 40px 35px">
     <img src="images/setup_tutorial/click_initialize_ref.png">
