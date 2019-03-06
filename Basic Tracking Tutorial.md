@@ -31,8 +31,8 @@ This tutorial will use the following sample video to demonstrate basic setup, pa
 
 <figure style="text-align: left">
     <img src="images/setup_tutorial/video_input.png">
-    </br>
-    </br>
+    <br/>
+    <br/>
 </figure>
 
 <p>
