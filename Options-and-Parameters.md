@@ -132,7 +132,7 @@ The outputs menu allows user to configure raw data outputs and post-processing a
 Each of the following fields can be output to raw data binary files during acquisition. The data can be access through margo's *ExperimentData* object methods. Alternatively, the dimensions (N = number of frames, M = number of ROIs) and data type of the data are provided for users who want to directly access the via the binary data files.
 
 | Name | Description | Dimensions | Data Type |
-|------|-------------|--------|---------|-----------|
+|------|-------------|--------|---------|
 | Speed | speed of each object in each frame in pixels s<sup>-1</sup> (default) or mm s<sup>-1</sup> | N x M | Single |
 | Area | size of each object in each frame in pixels<sup>2</sup> (default) or mm<sup>2</sup> | N x M | Single |
 | Orientation | angle between the major axis of the fitted ellipse of each object and the x-axis in each frame in degrees (-90 to 90) | N x M | Single |
@@ -159,7 +159,7 @@ Each of the following fields can be output to raw data binary files during acqui
 - <u>parse ceiling/floor bouts</u> - uses the area of each object on each frame to classify individual frames for each object as occuring on the floor or ceiling of the arena. Because this method uses area as the splitting criteria, there must be a sufficient difference in the apparent size of the object when on the ceiling vs the floor.
 
 | Name | Description | Dimensions | Data Type |
-|------|-------------|--------|---------|-----------|
+|------|-------------|--------|---------|
 | Speed | speed of each object in each frame in pixels s<sup>-1</sup> (default) or mm s<sup>-1</sup> | N x M | Single |
 | Heading Direction | angle (radians) of the heading direction of each object in each frame (-&pi to &pi) | N x M | Single |
 | Radius | radial position (0-1) of each object in each frame, equivalent to the normalized radial polar coordinate relative to the ROI center | N x M | Single |
