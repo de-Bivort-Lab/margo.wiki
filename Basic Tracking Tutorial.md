@@ -31,7 +31,9 @@ This tutorial will use the following sample video to demonstrate basic setup, pa
 
 <figure style="text-align: left">
     <img src="images/setup_tutorial/video_input.png">
-    </br>     </br> </figure>
+    </br>
+    </br>
+</figure>
 
 <p>
  2. Click *select files* and browse to the sample video provided
