@@ -1,8 +1,20 @@
-# Options and Parameters
+## Contents
+
+1. [Tracking Parameters](#tracking-parameters)
+2. [Output Options](#output-options)
+   - [Output Fields](#output-fields)
+   - [Post-Processing](#post-processing)
+3. [Converting pixel units to mm](#converting-pixel-units-to-mm)
+4. [Camera Calibration](#camera-calibration)
+5. [Vignette Correction](#vignette-correction)
+6. [Video Recording](#video-recording)
+7. [Tracking Performance](#tracking-performance)
+
+## Overview
 
 MARGO understands that the setup and goals of tracking can vary greatly
 from instance to instance. For that reason, many tools have been
-included to offer flexibility and customization in how objects are tracked and what data is output.
+included to offer flexibility and customization in how objects are tracked and what data is output. Tracking quality can often be improved by understanding how to utilize MARGO's parameters and utilities. 
 
 ## Tracking Parameters
 
@@ -111,11 +123,11 @@ lower weight will reduce the smoothing applied to the image.
 above vignette correction gaussian as a fraction of the image
 height.
 
-## Output options
+## Output Options
 
 The outputs menu allows user to configure raw data outputs and post-processing and can be accessed under *Options* > *outputs*. The outputs menu contains two main panels: 1) *Output Fields* where the user can select additional blob features to output as raw data files and 2) *Post-processing* where the user can toggle post-processing and select which operations are performed or which features are calculated in post-processing.
 
-### Output Fields
+### Output fields
 
 Each of the following fields can be output to raw data binary files during acquisition. The data can be access through margo's *ExperimentData* object methods. Alternatively, the dimensions (N = number of frames, M = number of ROIs) and data type of the data are provided for users who want to directly access the via the binary data files.
 

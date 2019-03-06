@@ -1,4 +1,11 @@
-# External Displays
+## Contents
+
+1. [Visual Stimulus Delivery](#visual-stimulus-delivery-with-psychtoolbox)
+2. [Projector Box](#projector-box)
+3. [Display Registration](#display-registration)
+4. [Using Registration Output](#using-registration-output)
+
+## Overview
 
 MARGO supports closed-loop targeting of visual stimuli to individual
 ROIs using an external display or projector. To get started displaying visual stimuli:
@@ -54,7 +61,7 @@ but invisible to the camera during tracking. Mounting a long-pass filter
 on a swivel makes it easy to switch between the two without disturbing
 the camera.
 
-## Registering the projector to the camera
+## Display Registration
 
 Any coordinate mapping between the camera and the projector will only be
 accurate for a particular configuration and positioning of both. If
@@ -101,7 +108,7 @@ To register an external display in MARGO:
 9.  Once registration is finished, the output mapping will be saved to
     file under: `../margo/hardware/projector_fit/`
 
-## Using registration output in experiments
+## Using registration output
 
 Examples of projector initialization and targeting can be found in the
 *Optomotor*, *Slow Phototaxis*, and *Temporal Phototaxis*
