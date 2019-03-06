@@ -84,12 +84,12 @@ dimensions to specify ROIs. This means that behavioral arenas can be
 anything with stereotyped dimensions. Wellplates of any dimensions make
 ideal behavioral arenas for grid mode detection.
 
-<figure style="text-align: center; margin-top: 50px; margin-bottom: 50px">
-    <img align="center" src="images/svg_converts/housing_plate.svg" style=" width: 60%">
-    <figcaption style="text-align: center; margin: 15px 30px 20px 30px">
-        Sample arenas for grid detection.
-    </figcaption>
-</figure>
+<p align="center">
+    <img src="images/svg_converts/housing_plate.svg" width="60">      
+</p>
+<p align="center">
+   Sample arenas for grid detection.
+</p>
 
 <br/>
 
