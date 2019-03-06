@@ -81,7 +81,7 @@ anything with stereotyped dimensions. Wellplates of any dimensions make
 ideal behavioral arenas for grid mode detection.
 
 <figure style="text-align: center; margin-top: 50px; margin-bottom: 50px">
-    <img src="images/svg_converts/housing_plate.svg" style=" width: 60%">
+    <img align="center" src="images/svg_converts/housing_plate.svg" style=" width: 60%">
     <figcaption style="text-align: center; margin: 15px 30px 20px 30px">
         Sample arenas for grid detection.
     </figcaption>
