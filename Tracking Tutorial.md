@@ -1,19 +1,15 @@
-# Introduction
+# Tracking Tutorial
 
 ### Contents
-1. [Installation](#installation)
-   - [Prerequisites](#prerequisites)
-   - [MARGO installation](#margo-installation)
-2. [Quickstart Guide](#quickstart-guide)
-3. [Overview](#overview)
-   - [Tracking modes](#tracking-modes)
-   - [Data Output](#data-outputs)
-   - [Hardware](#hardware)
-4. [Experimental workflow](#experimental-workflow)
-   - [Video Input](#select-video-input)
-   - [Define ROIs](#define-rois)
-   - [Initialize Background](#initialize-background-reference-image)
-5. [Optimizing MARGO](#optimizing-margo)
+1. [Tutorial Overview](#tutorial-overview)
+2. [Setting Video Input](#setting-video-input)
+3. [Detect ROIs](#detect-rois)
+4. [Manually Edit ROIs (optional)](#manually-edit-rois-optional)
+4. [Initialize Reference](#initialize-reference)
+5. [Sample Tracking](#sample-tracking)
+6. [Setting mm unit conversion (optional)](#set-mm-unit-conversion-optional)
+7. [Set Experiment Options](#set-experiment-options)
+8. [Start Tracking](#start-tracking)
 
 ## Tutorial Overview
 
@@ -26,7 +22,7 @@ This tutorial will use the following sample video to demonstrate basic setup, pa
  ## Setting video input
 
 <p>
- 1. Switch the image input source to *video*
+ 1. Switch the image input source to <i>video</i>
  </p>
 
 <figure style="text-align: left">
@@ -36,7 +32,7 @@ This tutorial will use the following sample video to demonstrate basic setup, pa
 </figure>
 
 <p>
- 2. Click *select files* and browse to the sample video provided
+ 2. Click <i>select files</i> and browse to the sample video provided
  </p>
 
 <figure style="text-align: left">
@@ -44,7 +40,7 @@ This tutorial will use the following sample video to demonstrate basic setup, pa
     <br/>     <br/> </figure>
 
 <p>
-3. Preview the video file by clicking *Start Preview*
+3. Preview the video file by clicking <i>Start Preview</i>
 </p>
 
 <figure style="text-align: left">
@@ -54,23 +50,23 @@ This tutorial will use the following sample video to demonstrate basic setup, pa
 ## Detect ROIs
 
 <p>
-1. Initiate ROI detection by clicking *Detect ROIs*
-<br/><br/>  
+1. Initiate ROI detection by clicking <i>Detect ROIs</i>
+<br/>  
 </p>
 
 <p>
 2. Click and drag a rectangle in the preview window to place a new ROI grid
-<br/><br/>  
+<br/>
 </p>
 
 <p>
 3. Edit the number of rows and columns to match the dimensions of the arenas (6 x 8)
-<br/><br/>  
+<br/> 
 </p>
 
 <p>
 4. If necessary, adjust the positions of the individual grid corners
-<br/><br/>  
+<br/><br/>
 </p>
 
 
@@ -83,7 +79,7 @@ This tutorial will use the following sample video to demonstrate basic setup, pa
 Through the manual ROI editing option, we can add and remove ROIs. Inspection of the sample video shows that the flies in ROIs #28 and #35 never move over the duration of the video. To remove these ROIs from the tracking:
 
 <p style="text-align: left">
-1. Open the menual ROI editing utility by selecting *Options* > *edit ROIs*
+1. Open the menual ROI editing utility by selecting <i>Options</i> > <i>edit ROIs</i>
 </p>
 
 <figure style="text-align: left">
@@ -91,7 +87,7 @@ Through the manual ROI editing option, we can add and remove ROIs. Inspection of
     <br/>     <br/> </figure>
 
 <p style="text-align: left">
-2. Right click on the target ROIs to remove them. Press the *Enter* key when finished to close ROI editing.
+2. Right click on the target ROIs to remove them. Press the <i>Enter</i> key when finished to close ROI editing.
 </p>
 
 <figure style="text-align: left;">
@@ -109,7 +105,7 @@ Through the manual ROI editing option, we can add and remove ROIs. Inspection of
     <br/>     <br/> </figure>
 
 <p style="text-align: left">
-2. By default, the image preview will show the current background reference image. Switch the display mode to *threshold* to view the thresholded background subtraction image.
+2. By default, the image preview will show the current background reference image. Switch the display mode to <i>threshold</i> to view the thresholded background subtraction image.
 </p>
 
 <figure style="text-align: left;">
@@ -117,7 +113,7 @@ Through the manual ROI editing option, we can add and remove ROIs. Inspection of
     <br/>     <br/> </figure>
 
 <p style="text-align: left">
-3. Adjust the *Tracking Threshold* slider until a small amount background pixel noise remains. Low levels of background noise can easily be filtered out through by adjust the minimum blob size. Setting the tracking threshold as low as possible ensures that the tracked objects are as large as possible.
+3. Adjust the <i>Tracking Threshold</i> slider until a small amount background pixel noise remains. Low levels of background noise can easily be filtered out through by adjust the minimum blob size. Setting the tracking threshold as low as possible ensures that the tracked objects are as large as possible.
 </p>
 
 <figure style="text-align: left">
@@ -125,7 +121,7 @@ Through the manual ROI editing option, we can add and remove ROIs. Inspection of
     <br/>     <br/> </figure>
 
 <p style="text-align: left">
-4. Overlay trace IDs and use the *Display* menu to view to inspect the background reference image as it develops (optional).
+4. Overlay trace IDs and use the <i>Display</i> menu to view to inspect the background reference image as it develops (optional).
 </p>
 
 <figure style="text-align: left">
@@ -133,7 +129,7 @@ Through the manual ROI editing option, we can add and remove ROIs. Inspection of
     <br/>     <br/> </figure>
 
 <p style="text-align: left">
-5. Accept the background reference image by clicking *Accept* next to the tracking threshold slider
+5. Accept the background reference image by clicking <i>Accept</i> next to the tracking threshold slider
 </p>
 
 <figure style="text-align: left">
@@ -143,7 +139,7 @@ Through the manual ROI editing option, we can add and remove ROIs. Inspection of
 ## Sample Tracking
 
 <p style="text-align: left">
-1. Initialize above threshold pixel distribution sampling by clicking *Sample Tracking*
+1. Initialize above threshold pixel distribution sampling by clicking <i>Sample Tracking</i>
 </p>
 
 <figure style="text-align: left">
@@ -151,7 +147,7 @@ Through the manual ROI editing option, we can add and remove ROIs. Inspection of
     <br/>     <br/> </figure>
 
 <p style="text-align: left">
-2. By default, the thresholded background subtraction image is sampled across 100 frames. Once the sampling is complete, the *Experiment* control panel will be enabled.
+2. By default, the thresholded background subtraction image is sampled across 100 frames. Once the sampling is complete, the <i>Experiment</i> control panel will be enabled.
 </p>
 
 <figure style="text-align: left">
@@ -163,7 +159,7 @@ Through the manual ROI editing option, we can add and remove ROIs. Inspection of
 By default MARGO will measure distances in pixels. By measuring the pixel length of an object with a known length in mm, we can create a mm per pixel unit conversion factor.
 
 <p style="text-align: left">
-1. Open the *distance scale* utility under the *Options* menu
+1. Open the <i>distance scale</i> utility under the <i>Options</i> menu
 </p>
 
 <figure style="text-align: left">
@@ -171,7 +167,7 @@ By default MARGO will measure distances in pixels. By measuring the pixel length
     <br/>     <br/> </figure>
 
 <p style="text-align: left">
-2. In the distance scale dialog, set the *target size* parameter to the diameter of one of the arenas (28mm) and click *Draw new line* to initialize the measurement.
+2. In the distance scale dialog, set the <i>target size</i> parameter to the diameter of one of the arenas (28mm) and click <i>Draw new line</i> to initialize the measurement.
 </p>
 
 <figure style="text-align: left">
@@ -187,13 +183,13 @@ By default MARGO will measure distances in pixels. By measuring the pixel length
     <br/>     <br/> </figure>
 
 <p style="text-align: left">
-4. Close the *distance scale* utility to accept the measurement. Setting the unit conversion will automatically convert distance parameters from pixels to mm and area parameters from pixels<sup>2</sup> to mm<sup>2</sup> (e.g. blob min/max area should change from 5/150 pixels<sup>2</sup> to ~0.65/12mm<sup>2</sup>).
+4. Close the <i>distance scale</i> utility to accept the measurement. Setting the unit conversion will automatically convert distance parameters from pixels to mm and area parameters from pixels<sup>2</sup> to mm<sup>2</sup> (e.g. blob min/max area should change from 5/150 pixels<sup>2</sup> to ~0.65/12mm<sup>2</sup>).
 </p>
 
 ## Set experiment options
 
 <p style="text-align: left">
-1. Set labels for the ROIs information by clicking *Enter Labels*
+1. Set labels for the ROIs information by clicking <i>Enter Labels</i>
 </p>
 
 <figure style="text-align: left">
@@ -201,7 +197,7 @@ By default MARGO will measure distances in pixels. By measuring the pixel length
     <br/>     <br/> </figure>
 
 <p style="text-align: left">
-2. Label the flies in the first half of the ROIs as *female* and the second half as *male*
+2. Label the flies in the first half of the ROIs as <i>female</i> and the second half as <i>male</i>
 </p>
 
 <figure style="text-align: left">
@@ -209,7 +205,7 @@ By default MARGO will measure distances in pixels. By measuring the pixel length
     <br/>     <br/> </figure>
 
 <p style="text-align: left">
-3. Set the save directory by clicking *Select Save Location*
+3. Set the save directory by clicking <i>Select Save Location</i>
 </p>
 
 <figure style="text-align: left">
