@@ -1,5 +1,3 @@
-# Tracking Tutorial
-
 ### Contents
 1. [Tutorial Overview](#tutorial-overview)
 2. [Setting Video Input](#setting-video-input)
