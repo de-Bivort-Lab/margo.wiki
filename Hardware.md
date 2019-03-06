@@ -63,7 +63,7 @@ detection are backlit, transparent areas separated by opaque areas in
 between.
 
 <p align="center">
-    <img src="images/svg_converts/circular_arenas.svg" width="70%">
+    <img src="images/svg_converts/circular_arenas.svg" width="90%">
 </p>
 <p align="center">
    Sample arenas for automatic ROI detection. Arena floors are constructed of sanded clear acrylic, separated by 
