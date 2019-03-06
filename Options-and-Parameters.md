@@ -131,6 +131,8 @@ The outputs menu allows user to configure raw data outputs and post-processing a
 
 Each of the following fields can be output to raw data binary files during acquisition. The data can be access through margo's *ExperimentData* object methods. Alternatively, the dimensions (N = number of frames, M = number of ROIs) and data type of the data are provided for users who want to directly access the via the binary data files.
 
+<br/>
+
 | Name | Description | Dimensions | Data Type |
 |------|-------------|--------|---------|
 | Speed | speed of each object in each frame in pixels s<sup>-1</sup> (default) or mm s<sup>-1</sup> | N x M | Single |
@@ -139,6 +141,8 @@ Each of the following fields can be output to raw data binary files during acqui
 | Weighted Centroid | centroid (x,y) of each object in each frame weighted by the luminance of each pixel in the background subtraction image | N x 2 x M | Single |
 | Major Axis Length | length (pixels or mm) of the major axis of ellipses fitted to each object in each frame | N x M | Single |
 | Minor Axis Length | length (pixels or mm) of the minor axis of ellipses fitted to each object in each frame | N x M | Single |
+
+<br/>
 
 ### Post-processing
 
@@ -158,12 +162,16 @@ Each of the following fields can be output to raw data binary files during acqui
 
 - <u>parse ceiling/floor bouts</u> - uses the area of each object on each frame to classify individual frames for each object as occuring on the floor or ceiling of the arena. Because this method uses area as the splitting criteria, there must be a sufficient difference in the apparent size of the object when on the ceiling vs the floor.
 
+<br/>
+
 | Name | Description | Dimensions | Data Type |
 |------|-------------|--------|---------|
 | Speed | speed of each object in each frame in pixels s<sup>-1</sup> (default) or mm s<sup>-1</sup> | N x M | Single |
 | Heading Direction | angle (radians) of the heading direction of each object in each frame (-&pi to &pi) | N x M | Single |
 | Radius | radial position (0-1) of each object in each frame, equivalent to the normalized radial polar coordinate relative to the ROI center | N x M | Single |
 | Four-Quadrant Arctangent | angle (radians) between each object and the center of its ROI in each frame (-&pi to &pi), equivalent to the angular polar coordinate relative to the ROI. Reported angles are relative to the positive x-axis with the center of the ROI defined as the origin. | N x M | Single |
+
+<br/>
 
 ## Converting pixel units to mm
 
@@ -187,6 +195,8 @@ For more accurate calibration, ensure the following:
 
 -   camera is calibrated to correct for fisheye lens distortion
 
+<br/>
+
 ## Camera calibration
 
 Camera parameter objects output by MATLAB's [camera calibrator
@@ -200,6 +210,8 @@ automatically look for camera parameter objects in the specified
 directory upon initialization. Once the camera parameter object is
 exported and saved, toggle calibration under *Hardware* > *camera* >
 *use calibration*.
+
+<br/>
 
 ## Vignette correction
 
@@ -237,6 +249,8 @@ illumination of all ROIs in the image.
     <figcaption class="center_cap" style="text-align: left">
     </figcaption>
 </figure>
+
+<br/>
 
 ## Video recording
 
