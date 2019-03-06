@@ -239,8 +239,6 @@ position and inter-frame interval. As examples of higher level features,
 MARGO uses post-processing to generate measures of: *individual
 activity*, *locomotor handedness*, and *stimulus evoked behaviors*.
 
-<br/>
-
 ## Running Analysis
 
 MARGO will execute an analyze file for the accompanying run file upon
