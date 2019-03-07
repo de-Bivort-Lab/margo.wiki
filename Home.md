@@ -1,6 +1,5 @@
-# Introduction
+## Contents
 
-### Contents
 1. [Installation](#installation)
    - [Prerequisites](#prerequisites)
    - [MARGO installation](#margo-installation)
