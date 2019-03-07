@@ -15,8 +15,6 @@
 5. [Figures](#figures)
    - [Raw trace browser](#raw-trace-browser)
 
-<br/>
-
 ## Overview
 
 Data is output from MARGO in three phases. Once the play button is
@@ -25,8 +23,6 @@ initialization of the experiment. During tracking, MARGO writes raw data
 fields to the hard drive. Once tracking is finished, a round of
 protocol-specific, automatic data processing is performed to calculate
 metrics for higher level features of the raw data.
-
-<br/>
 
 ## Raw data
 
@@ -37,6 +33,8 @@ be accessed via MATLAB's [fread](https://www.mathworks.com/help/matlab/ref/fread
 correct precision and dimensions. In addition to the ability to record
 user-defined raw data, MARGO can record the following pre-defined raw
 data fields:
+
+<br/>
 
 <p style="text-align: center; margin-top: 50px; margin-bottom: 10px">
     <u>Name-Value pairs for analyze_multiFile</u>
@@ -85,8 +83,6 @@ ExperimentData contains four core properties:
 See the expmt [subfield tables](#experimentdata-subfield-details) for a complete details of the contents of
 the ExperimentData object.
 
-<br/>
-
 ### Experiment meta data
 
 All meta data from the experiment is saved to the master data container
@@ -101,8 +97,6 @@ following meta data:
 -   imaging noise statistics
 -   raw data file paths, format, and dimensions
 -   protocol specific parameters
-
-<br/>
 
 ### Memory mapped raw data
 
@@ -139,8 +133,6 @@ x = expmt.data.centroid.raw(:, 1, 10);
 y = expmt.data.centroid.raw(:, 2, 10);
 ```
 
-<br/>
-
 ### ExperimentData subfield details
 
 #### Raw Data (expmt.data)
@@ -158,8 +150,6 @@ RawDataFields and RawDataMaps used to access data from binary raw data files suc
 <br/>
 
 #### Meta Data (expmt.meta)
-
-<p style="margin-bottom: 30px"></p>
 
 Struct of meta data for the experiment such as ROI data, label info, background reference, and noise correction.
 
@@ -186,9 +176,7 @@ Struct of meta data for the experiment such as ROI data, label info, background 
 |video|struct: video reader object for video file input and associated meta data||
 |vignette|struct: vignette subtraction image and other vignette correction meta data| im, mode|
 
-
 <br/>
-
 
 #### Hardware (expmt.hardware)
 
@@ -251,8 +239,6 @@ position and inter-frame interval. As examples of higher level features,
 MARGO uses post-processing to generate measures of: *individual
 activity*, *locomotor handedness*, and *stimulus evoked behaviors*.
 
-<br/>
-
 ## Running Analysis
 
 MARGO will execute an analyze file for the accompanying run file upon
@@ -296,7 +282,6 @@ to customize the analysis:
 | Slide | Toggles calculating sliding average speed of speed over time | true, false | false | binary
 | AreaThresh | Toggles calculating individual area thresh for parsing floor/ceiling bouts | true, false | false | binary
 
-
 <br/>
 
 ## Figures
@@ -306,8 +291,6 @@ during post-processing. All figures are saved to an auto-generated
 *figures* directory under the user specified save location. The figure
 directory is saved to *expmt.meta.path.fig* in the master data
 container.
-
-<br/>
 
 ### Raw Trace Browser
 
@@ -320,8 +303,6 @@ can be browsed at anytime by loading the .mat file and running:
 % plot raw centroid data in the margo trace browser
 plotTraces(expmt)
 ```
-
-<br>
 
 <figure style="text-align: center">
     <img src="images/outputs/trace_browser.png" style="width: 95%"/>

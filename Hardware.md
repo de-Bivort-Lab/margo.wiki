@@ -35,7 +35,7 @@ We recommend tracking setups with the following features:
 3. bright, diffuse illumination source
 
 <figure style="text-align: center; margin-top: 50px; margin-bottom: 50px">
-    <img src="images/svg_converts/behavioral_box_isometric_painted_labels.svg" style=" width: 50%">
+    <img align="center" src="images/svg_converts/behavioral_box_isometric_painted_labels.svg" style=" width: 50%">
     <figcaption style="text-align: left; margin: 15px 30px 20px 30px">
         Sample tracking platform constructed from aluminum
         rails and acrylic plastic. Backlit behavioral arenas and opaque walls
@@ -62,12 +62,13 @@ Automatic detection mode works by finding bright regions of the image that are a
 detection are backlit, transparent areas separated by opaque areas in
 between.
 
-<figure style="text-align: center; margin-top: 50px; margin-bottom: 50px">
-    <img src="images/svg_converts/circular_arenas.svg" style=" width: 70%">
-    <figcaption style="text-align: left; margin: 15px 30px 20px 30px">
-        Sample arenas for automatic ROI detection. Arena floors are constructed of sanded clear acrylic, separated by black acrylic.
-    </figcaption>
-</figure>
+<p align="center">
+    <img src="images/svg_converts/circular_arenas.svg" width="90%">
+</p>
+<p align="center">
+   Sample arenas for automatic ROI detection. Arena floors are constructed of sanded clear acrylic, separated by 
+   black acrylic.
+</p>
 
 <br/>
 
@@ -80,12 +81,12 @@ dimensions to specify ROIs. This means that behavioral arenas can be
 anything with stereotyped dimensions. Wellplates of any dimensions make
 ideal behavioral arenas for grid mode detection.
 
-<figure style="text-align: center; margin-top: 50px; margin-bottom: 50px">
-    <img src="images/svg_converts/housing_plate.svg" style=" width: 60%">
-    <figcaption style="text-align: center; margin: 15px 30px 20px 30px">
-        Sample arenas for grid detection.
-    </figcaption>
-</figure>
+<p align="center">
+    <img src="images/svg_converts/housing_plate.svg">      
+</p>
+<p align="center">
+   Sample arenas for grid detection.
+</p>
 
 <br/>
 
