@@ -6,4 +6,6 @@
 [Data Outputs](https://github.com/de-Bivort-Lab/margo/wiki/Data-Outputs)<br/>
 [Options and Parameters](https://github.com/de-Bivort-Lab/margo/wiki/Options-and-Parameters)<br/>
 [Hardware](https://github.com/de-Bivort-Lab/margo/wiki/Hardware)<br/>
+[External Displays](https://github.com/de-Bivort-Lab/margo/wiki/External-Displays)<br/>
 [Custom Experiments](https://github.com/de-Bivort-Lab/margo/wiki/Custom-Experiments)<br/>
+
