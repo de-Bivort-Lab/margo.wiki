@@ -1,5 +1,5 @@
 # Wiki Contents
-## [Home](https://github.com/de-Bivort-Lab/margo/wiki/)<br/>
+<span style="font-size:16em"> [Home](https://github.com/de-Bivort-Lab/margo/wiki/)</span><br/>
 ## [Introduction](https://github.com/de-Bivort-Lab/margo/wiki/Introduction)<br/>
 ## [Tracking Tutorial](https://github.com/de-Bivort-Lab/margo/wiki/Tracking-Tutorial)<br/>
 ## [Setup Details](https://github.com/de-Bivort-Lab/margo/wiki/Setup-Details)<br/>
