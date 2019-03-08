@@ -1,11 +1,11 @@
 ## Contents
 
 1. [Tracking Box](#confirm-camera-and-camera-mode)
-2. [Individual Behavioral Arenas](#roi-detection)
+2. [Individual Behavioral Arenas](#individual-behavioral-arenas)
    - [Arenas for automatic ROI definition](#arenas-for-auto-roi-definition)
    - [Arenas for grid ROI definition](#arenas-for-grid-roi-definition)
 3. [Illumination](#illumination)
-4. [Camera Configuration](#noise-profiling)
+4. [Camera Configuration](#camera-configuration)
    - [Camera detection](#camera-detection)
    - [Camera modes](#camera-modes)
    - [Camera settings](#camera-settings)
@@ -16,8 +16,6 @@
    - [Save Path](#save-path)
 6. [Save Settings](#save-settings)
 
-
-<br/>
 
 ## Tracking Box
 
@@ -50,7 +48,6 @@ floor of the arenas themselves to diffuse the light source. Having a
 sanded or matte finish on all surfaces inside of the tracking box can
 also help reduce reflections and glares inside the box.
 
-<br/>
 
 ## Individual Behavioral Arenas
 
@@ -105,7 +102,6 @@ reducing sensitivity of the tracking to perturbation by most external
 light sources and allowing for independent control of
 visible light sources to deliver stimuli not visible to the camera. LCD backlight panels and [edge-lit two channel light panels](https://www.knema.com/edge-lit-led-panels.html) are examples of good illumination sources.
 
-<br/>
 
 ## Camera Configuration
 
@@ -118,7 +114,6 @@ are properly setup for tracking. The following are good guidelines for configuri
 
 -   Camera rigidly fixed to a camera mount
 
-<br/>
 
 ### Camera detection
 
@@ -133,8 +128,6 @@ Once the camera adaptors are installed, a list of available cameras and
 camera modes should auto-populate upon launching MARGO. The list
 available cameras can be refreshed under the hardware menubar.
 
-<br/>
-
 ### Camera modes
 
 MARGO will automatically detect available camera modes for operating at
@@ -144,7 +137,6 @@ are performed on binary images. It is also strongly recommended that
 monochromatic cameras are used. By default, MARGO only tracks the green
 color channel of RGB images.
 
-<br/>
 
 ### Camera settings
 
@@ -169,3 +161,66 @@ and open the camera settings window. Keep in mind that the available settings an
     tracking parameters)
 
 4.   Close window to save settings
+
+### Camera calibration
+
+Camera lens distortion can be corrected by importing cameraParameters objects. See [camera calibration](https://github.com/de-Bivort-Lab/margo/wiki/Options-and-Parameters#camera-calibration) for more details.
+
+## Serial COM devices
+
+Programmable input/ouput control boards such as [Arduino microcontrollers](https://www.arduino.cc/en/Guide/HomePage) can be detected and interfaced with through MARGO. The GUI features tools to interface with a dedicated COM device for illumination control and an auxillary COM device for control of other peripheral electronics.
+
+### Light Panel COM
+
+We use a customly programmed [Teensy microcontrollers]() to control a dual-color LED illumination board with independently controllable visible and infrared light. To select and write values to an illumination control board.
+
+1. Select a COM port from the lighting control panel drop-down menu
+2. Edit the white and/or infrared intensity (0-100)
+3. Press *Enter* to send the new values to the control board
+
+When the intensity values are changed, MARGO will do the following under the hood:
+
+1. Convert the intensity value (0-100) to an 8-bit unsigned integer value in the range 0-255
+2. Transmit two bytes to the selected COM port:
+    1. new intensity value
+    2. integer value denoting either the white (9) or infrared (10) channel
+
+Therefore, users must program their device with script capable of parsing these bytes and on the control side. Some sample C code is provided below using `analogWrite` from the Arduino library to adjust light intensity via pulse-width modulation.
+
+```C
+
+// initialize placeholder to store bytes read from serial port
+byte readBuf[2];
+
+void setup() {
+    // open serial port
+    Serial.begin(9600);
+
+    // configure infrared/white pins as digital output
+    pinMode(10,OUTPUT);
+    pinMode(9,OUTPUT);
+
+    // initialize value on pins to something intermediate
+    analogWrite(10,40);
+    analogWrite(9,40);
+}
+
+void loop() {
+    // while 2 or more bytes are available on serial port
+    while(Serial.available()>=2){
+
+    // read in first byte as intensity level, second byte as pin number
+    Serial.readBytes((char*)readBuf,2);
+    byte level=readBuf[0];
+    byte pin=readBuf[1];
+
+    // write PWM intensity value to the pin
+    if(pin==9||pin==10){
+        analogWrite(pin,level);
+    }  
+    }
+}
+
+```
+
+### Auxillary COM device

@@ -10,6 +10,7 @@
    - [Hardware](#hardware)
 4. [Experimental workflow](#experimental-workflow)
    - [Video Input](#select-video-input)
+   - [Display Modes](#display-modes)
    - [Define ROIs](#define-rois)
    - [Initialize Background](#initialize-background-reference-image)
 5. [Optimizing MARGO](#optimizing-margo)
@@ -28,7 +29,7 @@ MARGO requires on [Psychtoolbox 3](http://psychtoolbox.org/) for support of exte
 
 ### MARGO installation
 
-The MARGO repository can be cloned via the github UI by downloading and extracting a zip file (*Clone or Download* > *Download ZIP*) or via the git command line API with the following command:
+The MARGO repository can be cloned via the github UI by downloading and extracting a zip file of the repository (*Clone or Download* > *Download ZIP*) or via the git command line API with the following command:
 ```
 git clone https://github.com/de-Bivort-Lab/margo.git
 ```
@@ -45,9 +46,15 @@ Alternatively, permanently add MARGO and all sub folders to the MATLAB path by a
 pathtool
 ```
 
+Once the margo directory is added to the MATLAB path, launch the GUI from the command line:
+
+```matlab
+margo
+```
+
 ## Quickstart Guide
 
-We recommend that new users read about MARGO's [experimental workflow](##experimental-workflow) and follow the sample video tutorial included in this documentation for more complete instructions on getting started in MARGO.
+We recommend that new users read about MARGO's [experimental workflow](##experimental-workflow) and follow the sample tracking tutorial included in this documentation for more complete instructions on getting started in MARGO.
 
 <figure style="text-align: center">
     <img src="images/quickstart/quick_start_guide.png" style="width: 95%"/>
@@ -66,6 +73,8 @@ would otherwise be rate-limiting. MARGO offers additional utility through GUI-ba
 
 ### Tracking Modes
 
+MARGO can track objects in two different modes:
+
 1.  <u>Single Tracking</u> - This mode is designed to track spatially
     segregated animals in parallel. Spatial segregation allows
     individuals to be tracked separately in defined regions of interest
@@ -80,7 +89,7 @@ would otherwise be rate-limiting. MARGO offers additional utility through GUI-ba
 ### Data outputs
 
 - centroid coordinates
-- timestamps (interframe interval)
+- timestamps (interframe interval in sec)
 - speed (pixels or mm s<sup>-1</sup>)
 - body size (pixels<sup>2</sup> or mm<sup>2</sup>)
 - orientation (ellipse fit)
@@ -99,9 +108,7 @@ would otherwise be rate-limiting. MARGO offers additional utility through GUI-ba
 ---------------------
 
 Every experiment conducted in MARGO follows the same fundamental
-workflow to ensure that the software assign regions of interest,
-separates the interesting parts of the image from background, and
-filters out noise in the image that would otherwise cause errors in centroid estimation. Before recording data, the user must:
+workflow. As users move through workflow, MARGO will progressively enable downstream utilities to enforce the correct setup. Before tracking, users must:
 
 1.  Select and confirm video input source (camera/video file)
 
@@ -127,12 +134,12 @@ MARGO support cameras and video files as input sources of video data. The input 
 
 MARGO will automatically detect any available camera with an associated
 MATLAB imaq adaptor installed and auto-populate the camera panel drop
-down with detected cameras. If no cameras are detected, see [Camera
-detection](#camdetect) for information on installing MATLAB camera
-adaptors. 
+down with detected cameras. If no cameras are detected, see [camera
+detection](https://github.com/de-Bivort-Lab/margo/wiki/Hardware#camera-detection) for information on installing MATLAB camera
+adaptors.
 
 1. Select a camera from the dropdown menu
-2. Select camera operating mode from menu
+2. Select camera operating mode from the dropdown menu
 3. Press *Confirm Settings* button to open camera session
 4. *Start Preview* to view camera output (optional)
 5. Adjust camera settings such as exposure and shutter speed under *Hardware* > *camera* > *camera settings* (optional)
@@ -145,6 +152,8 @@ Switching the input source to video will replace the default camera input panel 
 2. Press *Select files* to select one or more video files
 3. Preview the video with *Start Preview* (optional)
 
+### Display modes
+
 After initializing the video input, an initial preview image will be visible in the display window and the downstream ROI detection controls will be enabled. The preview button can be used to start and stop a streaming preview from the camera at any time
 the video input is not actively in use. Once the background reference has been acquired, the camera preview mode can be adjusted via the *Display* menu to preview:
 
@@ -155,12 +164,11 @@ the video input is not actively in use. Once the background reference has been a
 
 ### Define ROIs
 
-Before individual identities can be tracked frame to frame, regions of
-interest must be set. MARGO sets ROIs through either *grid* (default) or *automatic* modes. ROI definition modes can be toggled under *Options* > *Tracking* > *ROI detection*. See [ROI detection](#roidetect) for more details.
+Regions of interest must be set before individual identities can be tracked frame to frame. MARGO sets ROIs through either *grid* (default) or *automatic* modes. ROI definition modes can be toggled under *Options* > *Tracking* > *ROI detection*. See [ROI detection](https://github.com/de-Bivort-Lab/margo/wiki/Setup-Details#roi-detection) for more details.
 
 **Grid**
 
-Grid ROI definition requires the user draws one or more grids that define the boundaries between ROIs. To define ROI grids:
+Grid ROI definition requires the user to draw one or more grids that define the boundaries between ROIs. To define ROI grids:
 
 1. Select *Detect ROIs* to open the grid ROI settings panel
 2. Click and drag a rectangle in the preview window to place a grid
@@ -170,8 +178,7 @@ Grid ROI definition requires the user draws one or more grids that define the bo
 
 **Automatic**
 
-Automatic ROI detection extracts bright regions of the image separated in a frequently occuring size. For automatic detection to work reliably, ROIs should be the most relatively abundant in the image and be a of a consistent size. To
-run automatic ROI detection:
+Automatic ROI detection extracts bright regions of the image. Once bright regions are extracted, regions with a pixel area < 100 are filtered out and the median width and height of the remaining objects is calculated. Regions are further filtered for width or height outside of a margin of error around the median. The remaining regions are selected as ROIs. For automatic detection to work reliably, ROIs should be bright, relatively abundant in the image, and should be a of a consistent size. To run automatic ROI detection:
 
 1. Select *detect ROIs*
 2. Adjust the ROI threshold slider bar to find a threshold that best separates ROIs
@@ -191,23 +198,20 @@ over any detected ROIs in real time.
 
 To track changes in the image from frame to frame, MARGO calculates a
 difference image between each frame and a background reference image.
-The background reference is generated by computing a median image from
-snapshots of each ROI when the individual is in different locations. See [Background Referencing]() for additional details. To initialize a background reference image:
+The background reference is generated by computing a median or mean image from
+snapshots of each ROI when the individual is in different locations. See [Background Referencing](https://github.com/de-Bivort-Lab/margo/wiki/Setup-Details#background-referencing) for additional details. To initialize a background reference image:
 
 1. Select *Initialize Reference*
 2. Adjust the tracking threshold slider to find separation of objects from background 
 3. Inspect the reference image as it develops by switching the view under *Display* > *reference*. 
 4. Select *Accept* next to the tracking threshold slider to confirm the background reference image. Colored indicators next to each ROI will progress from red to blue as images of each ROI are collected.
 
-See [Background referencing](#initializeref) for more information on how
-to optimize a starting reference image.
-
 ## Optimizing MARGO
 
 Fast, accurate tracking can be highly dependent on optimization of
 parameters, camera configuration, and illumination. MARGO attempts to
 make the task from setup to data collection as streamlined as possible
-by making some of these decisions for you. Since every experiment and
+by making some of these decisions. Since every experiment and
 tracking setup is a bit different, getting optimal tracking performance
 out of MARGO may require adjusting both software and hardware
 parameters. MARGO has many integrated features to help the user make
@@ -216,16 +220,15 @@ ensure that the setup process is only necessary once. Here is a helpful
 but non-comprehensive list of things that will help you get the most out
 of MARGO:
 
--   [Behavioral arenas that facilitate ROI detection](#arenasection)
--   [Bright, diffuse backlighting](#illumsection)
--   [Proper camera configuration](#camconfig)
--   [Tracking parameters customized to your ROIs and tracked
-    objects](#trackingparam)
--   [Adjust acquisition rate to avoid \"over-tracking\"](#targetrate)
--   [Save your settings to a profile](#saveprofile)
--   [Camera calibration to reduce lens fisheye](#camcalibrate)
+-   [Behavioral arenas that facilitate ROI detection](https://github.com/de-Bivort-Lab/margo/wiki/Setup-Details#individual-behavioral-arenas)
+-   [Bright, diffuse backlighting](https://github.com/de-Bivort-Lab/margo/wiki/Hardware#illumination)
+-   [Proper camera configuration](https://github.com/de-Bivort-Lab/margo/wiki/Hardware#camera-configuration)
+-   [Tracking parameters customized to your ROIs and tracked objects](https://github.com/de-Bivort-Lab/margo/wiki/Options-and-Parameters#tracking-parameters)
+-   Adjust acquisition rate to avoid over-tracking
+-   [Save your settings to a profile](https://github.com/de-Bivort-Lab/margo/wiki/Setup-Details#saving-settings)
+-   [Camera calibration to reduce lens fisheye](https://github.com/de-Bivort-Lab/margo/wiki/Options-and-Parameters#camera-calibration)
 -   [Use display options to visualize and validate tracking features in
-    real time](#viewoptions)
+    real time](#display-modes)
 -   [Calibrate MARGO to measure distances in mm](#distscale)
 -   [Display visual stimuli with PsychToolbox](#projsection)
 -   [Use COM objects to control peripheral hardware](#comsection)

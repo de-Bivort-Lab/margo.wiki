@@ -11,7 +11,7 @@
    - [Parameters](#parameters)
    - [Labels](#labels)
    - [Save Path](#save-path)
-6. [Save Settings](#save-settings)
+6. [Save Settings](#saving-settings)
 
 <br/>
 
