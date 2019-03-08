@@ -1,20 +1,17 @@
 ## Contents
 
-1. [Tracking Box](#confirm-camera-and-camera-mode)
+1. [Tracking Box](#tracking-box)
 2. [Individual Behavioral Arenas](#individual-behavioral-arenas)
-   - [Arenas for automatic ROI definition](#arenas-for-auto-roi-definition)
+   - [Arenas for automatic ROI definition](#arenas-for-automatic-roi-definition)
    - [Arenas for grid ROI definition](#arenas-for-grid-roi-definition)
 3. [Illumination](#illumination)
 4. [Camera Configuration](#camera-configuration)
    - [Camera detection](#camera-detection)
    - [Camera modes](#camera-modes)
    - [Camera settings](#camera-settings)
-5. [Experiment Settings](#experiment-settings)
-   - [Select experiment](#select-experiment)
-   - [Parameters](#parameters)
-   - [Labels](#labels)
-   - [Save Path](#save-path)
-6. [Save Settings](#save-settings)
+5. [Serial COM Devices](#serial-com-devices)
+    - [Lighting panel COM](#light-panel-com)
+    - [Auxillary COM device](#auxillary-com-device)
 
 
 ## Tracking Box
@@ -224,3 +221,11 @@ void loop() {
 ```
 
 ### Auxillary COM device
+
+Custom hardware control can be implemented through auxillary COM devices. With a COM device connected, users can select an auxillary COM device under *Hardware* > *aux COM*. Once a device is selected, MARGO will initialize a MATLAB serial object on the selected port. The auxillary COM device serial object can be accessed in the *ExperimentData* object under:
+
+```matlab
+expmt.hardware.COM.aux
+```
+
+See MARGO's [custom experiment tutorial](https://github.com/de-Bivort-Lab/margo/wiki/Custom-Experiment-Tutorial) for a sample of implementation of hardware control with an auxillary COM device in MARGO. Writing control scripts for programmable microcontrollers is beyond the scope of this documentation, but the Arduino community offers many [tutorials](https://www.arduino.cc/en/Tutorial/BuiltInExamples) which can serve as a starting point for users that are new to using microcontrollers.

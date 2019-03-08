@@ -1,4 +1,19 @@
-# Custom Experiment Tutorial
+## Contents
+
+1. [Function Input/Output](#function-inputs-and-outputs-in-margo)
+    - [Experiment data (expmt)](#experiment-data-expmt)
+    - [Real-time tracking data (trackDat)](#real-time-tracking-data-trackdat)
+    - [Handles to GUI controls (gui_handles)](#handles-to-gui-controls-gui_handles)
+2. [Creating a New Experiment Template](#creating-a-new-experimental-template)
+    - [M-file keyword tags](#m-file-keyword-tags)
+3. [Run File](#custom-run-file)
+    - [Initialization](#initialization)
+    - [Tracking loop](#tracking-loop)
+    - [Defining a custom routine](#defining-a-custom-routine)
+4. [Analysis Pipeline (optional)](#custom-analysis-pipeline-optional)
+    - [Analysis template](#analysis-template)
+    - [Custom analysis](#adding-custom-analysis)
+5. [Experiment Parameters GUI (optional)](#custom-experiment-parameters-gui-optional)
 
 Every tracking protocol (eg. *Basic Tracking*, *Circadian* or *Y-maze*)
 follows the same simple workflow consisting of a run file and optional parameter gui and analysis functions. An example of a custom experiment is shown below by
@@ -6,7 +21,7 @@ building off of MARGO's basic tracking protocol for the found in `../margo/exper
 
 For the purposes of this tutorial, our goal will be to modify the basic tracking to add some functionality that will trigger turn on a light for any animal that comes within some minimum distance of the center of its ROI. Assume we have a behavioral configuration with multiple separate arenas and a small LED centered under each arena with all LEDs controlled by a single Arduino microcontroller recognized by MARGO as a serial COM device. Also assume that each ROI contains only one animal and that stimulus is binary (i.e. the LED can only be on or off). An animal receives a stimulus on any frame where it is within the minimum distance and receives no stimulus when it is not. 
 
-## Overview of MARGO function inputs and outputs
+## Function inputs and outputs in MARGO
 
 Before diving into the code, we should explain how the data we'll be using to define our functions is organized. Most functions in MARGO pass in and out some combination of three variables that collectively define the core data of MARGO: `expmt`, `trackDat`, `gui_handles`.
 
@@ -397,6 +412,8 @@ varargout = handles.output;
 The above function will allow the GUI to evaluate any pending interactions with our GUI controls and update the values in `handles.output` until we are ready to output the values when the figure window is closed. By configuring the Callback function of our text box, we can update the value of our parameter inside the loop above with the following changes:
 
 ```matlab
+% define which animals are within threshold distance of the ROI center
+trackDat.stimulus = trackDat.center_distance < expmt.parameters.center_distance_thresh;
 ```
 
 
