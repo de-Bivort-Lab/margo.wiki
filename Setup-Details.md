@@ -90,6 +90,7 @@ fails to pick up or inaccurately identifies one or more ROIs:
 -   [manually edit](#ROIediting) individual ROIs if needed
 
 </br>
+</br>
 
 <p align="center">
     <img src="images/Starting a New Experiment/ymaze_96mazes_isometric.png">
@@ -135,8 +136,6 @@ editing grids, select *Accept* to save the ROI positions.
 <p align="center">
     <img src="images/Hardware Setup/Behavioral Arenas/ROIs_detected_1_trim.png">
 </p>
-
-<br/>
 
 <p align="center">
     ROI grid for on a multiwell plate. Grid lines define the bounds that each object can be tracked in.
