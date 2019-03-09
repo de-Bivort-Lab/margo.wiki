@@ -1,6 +1,6 @@
 ## Documentation Contents
 
-1. [Introduction](#installation) 
+1. [Introduction](https://github.com/de-Bivort-Lab/margo/wiki/Introduction) 
 
     This section covers MARGO installation, a quickstart guide for getting started, and an introduction to the experiment setup workflow. New users should start here.
 
