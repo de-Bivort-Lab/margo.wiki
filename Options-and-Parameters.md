@@ -269,6 +269,8 @@ Automatic Animal Behavior Annotator
 for manual annotation behaviors or fed back into MARGO or other tracking
 programs for independent validation of traces. We find that videos can generally be significantly compressed without substantial impact on tracking performance.
 
+<br/>
+
 <p align="center"">
     <img src="images/options/video_compression.png"/>
 </p>
