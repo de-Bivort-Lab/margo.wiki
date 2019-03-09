@@ -7,5 +7,5 @@
 ### [Options and Parameters](https://github.com/de-Bivort-Lab/margo/wiki/Options-and-Parameters)
 ### [Hardware](https://github.com/de-Bivort-Lab/margo/wiki/Hardware)
 ### [External Displays](https://github.com/de-Bivort-Lab/margo/wiki/External-Displays)
-### [Custom Experiments](https://github.com/de-Bivort-Lab/margo/wiki/Custom-Experiments)
+### [Custom Experiment Tutorial](https://github.com/de-Bivort-Lab/margo/wiki/Custom-Experiment-Tutorial)
 
