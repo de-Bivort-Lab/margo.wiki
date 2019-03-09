@@ -28,7 +28,7 @@
 
     Sample hardware implementation for visual stimulus delivery with external display, camera and display co-registration, targeting displayed stimuli to tracked objects.
 
-8. [Custom Experiments](https://github.com/de-Bivort-Lab/margo/wiki/Custom-Experiments)
+8. [Custom Experiments](https://github.com/de-Bivort-Lab/margo/wiki/Custom-Experiment-Tutorial)
 
     Tutorial example of defining a custom experiment with closed-loop control of a hardware device through a serial COM device.
 
