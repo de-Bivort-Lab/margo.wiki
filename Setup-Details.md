@@ -89,9 +89,14 @@ fails to pick up or inaccurately identifies one or more ROIs:
 
 -   [manually edit](#ROIediting) individual ROIs if needed
 
+</br>
+
 <p align="center">
     <img src="images/Starting a New Experiment/ymaze_96mazes_isometric.png">
 </p>
+
+</br>
+
 <p align="left">
     Sample schematic (left) and ROI detection (right) of
     an arena optimized for automatic detection. Non-grid structure of arenas
@@ -126,12 +131,15 @@ well when imaging multiple well plates at the same time. Once finished
 editing grids, select *Accept* to save the ROI positions.
 
 
-<figure style="text-align: center; margin-top: 50px; margin-bottom: 50px">
+<p align="center">
     <img src="images/Hardware Setup/Behavioral Arenas/ROIs_detected_1_trim.png">
-    <figcaption style="text-align: left; margin: 15px 30px 20px 30px">
-        ROI grid for on a multiwell plate. Grid lines define the bounds that each object can be tracked in.
-    </figcaption>
-</figure>
+</p>
+
+<br/>
+
+<p align="center">
+    ROI grid for on a multiwell plate. Grid lines define the bounds that each object can be tracked in.
+</p>
 
 <br/>
 
