@@ -89,12 +89,17 @@ fails to pick up or inaccurately identifies one or more ROIs:
 
 -   [manually edit](#ROIediting) individual ROIs if needed
 
-![*figure 3.2.1* - Sample schematic (left) and ROI detection (right) of
-an arena optimized for automatic detection. Non-grid structure of arenas
-makes it unsuitable for grid detection mode. Automatic ROI detection
-records vertical asymmetry of ROIs. In a Y-shaped arena, recording the
-orientation makes it easy to infer endpoints of the maze
-arms.](images/Starting a New Experiment/ymaze_96mazes_isometric.pdf){width="85%"}
+<p align="center">
+    <img src="images/Starting a New Experiment/ymaze_96mazes_isometric.png">
+</p>
+<p align="left">
+    Sample schematic (left) and ROI detection (right) of
+    an arena optimized for automatic detection. Non-grid structure of arenas
+    makes it unsuitable for grid detection mode. Automatic ROI detection
+    records vertical asymmetry of ROIs. In a Y-shaped arena, recording the
+    orientation makes it easy to infer endpoints of the maze
+    arms.
+</p>
 
 <br/>
 
