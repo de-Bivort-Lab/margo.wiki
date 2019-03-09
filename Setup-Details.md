@@ -13,7 +13,6 @@
    - [Save Path](#save-path)
 6. [Save Settings](#saving-settings)
 
-<br/>
 
 ## Overview
 
@@ -22,7 +21,6 @@ this workflow by progressively enabling downstream controls as each
 sequential step is completed. To access the next step in the workflow,
 the user must complete the preceding step. Loading settings from a saved *ExperimentData* object allows users to bypass much of the experiment setup.
 
-<br/>
 
 ## Confirm camera and camera mode
 
@@ -36,7 +34,6 @@ in the downstream steps can be sensitive to changes in exposure, shutter
 speed, and gain, it is strongly recommended that these settings are
 [manually configured](#camsettings) before continuing.
 
-<br/>
 
 ## ROI detection
 
@@ -56,7 +53,6 @@ conditions but requires the user to draw and position one or more ROI
 grids over the image. ROI detection modes can be switched under
 *Tracking* > *tracking parameters* > *ROI detection*.
 
-<br/>
 
 **Auto mode**
 
@@ -165,7 +161,6 @@ threshold slider to set the reference image. *Note:* Rougly half or more
 of the ROIs at green should be sufficient to proceed to sampling noise
 statitics.
 
-<br/>
 
 ## Noise profiling
 
@@ -195,7 +190,6 @@ sensitive to noise during tracking. Noise sampling tips:
     threshold during sampling if noise threshold reference reset is
     constantly triggered during tracking
 
-<br/>
 
 ## Experiment settings
 
@@ -203,7 +197,6 @@ With the tracking setup complete, all that remains is to select the
 experiment to be run and, if necessary adjust a few settings before
 beginning tracking.
 
-<br/>
 
 ### select experiment
 
@@ -217,9 +210,8 @@ their hardware control schema and behavioral metrics recorded. Users can
 define their own [custom experiments]{#customexperiment} or select from
 a list of pre-defined protocols. More detailed explanations of the
 pre-defined experiments in MARGO see the [original MARGO
-publication](https://www.google.com).
+publication]().
 
-<br/>
 
 ### parameters
 
@@ -230,7 +222,6 @@ customizable may be available under *experiment parameters*. Keep in
 mind not all protocols, including *Basic Tracking* will have any
 additional parameters to adjust.
 
-<br/>
 
 ### labels
 
@@ -242,7 +233,6 @@ range or ROIs the label applies to, fill in the labels, and select
 *Accept*. Distinct categories can be entered in subsequent rows. *Note:*
 MARGO will auto-generate a file label from the first row of entries.
 
-<br/>
 
 ### save path
 
@@ -251,7 +241,6 @@ auto-generate a new directory within the chosen save path with the time
 stamp and label information for the experiment where it will save all
 raw and processed data.
 
-<br/>
 
 ### Saving settings
 
