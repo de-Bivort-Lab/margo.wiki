@@ -130,6 +130,7 @@ be imaged simultaneously by the same camera. This works particularly
 well when imaging multiple well plates at the same time. Once finished
 editing grids, select *Accept* to save the ROI positions.
 
+<br/>
 
 <p align="center">
     <img src="images/Hardware Setup/Behavioral Arenas/ROIs_detected_1_trim.png">
@@ -140,8 +141,6 @@ editing grids, select *Accept* to save the ROI positions.
 <p align="center">
     ROI grid for on a multiwell plate. Grid lines define the bounds that each object can be tracked in.
 </p>
-
-<br/>
 
 ## Background referencing
 
@@ -204,14 +203,14 @@ sensitive to noise during tracking. Noise sampling tips:
     constantly triggered during tracking
 
 
-## Experiment settings
+## Experiment Settings
 
 With the tracking setup complete, all that remains is to select the
 experiment to be run and, if necessary adjust a few settings before
 beginning tracking.
 
 
-### select experiment
+### Select experiment
 
 The experiment selection determines which experiment and data processing
 protocols to execute once tracking begins. If you only want to record
@@ -226,7 +225,7 @@ pre-defined experiments in MARGO see the [original MARGO
 publication]().
 
 
-### parameters
+### Parameters
 
 If necessary, adjust the duration of tracking in hours, the number of
 reference samples per minute, and the number of reference samples to
@@ -236,7 +235,7 @@ mind not all protocols, including *Basic Tracking* will have any
 additional parameters to adjust.
 
 
-### labels
+### Labels
 
 Select *labels* to attach meta data to any particular range of ROIs. By
 default, MARGO has fields for recording genetic strain, sex, treatment
@@ -247,7 +246,7 @@ range or ROIs the label applies to, fill in the labels, and select
 MARGO will auto-generate a file label from the first row of entries.
 
 
-### save path
+### Save path
 
 Browse to a parent directory for the MARGO output. MARGO will
 auto-generate a new directory within the chosen save path with the time
@@ -255,7 +254,7 @@ stamp and label information for the experiment where it will save all
 raw and processed data.
 
 
-### Saving settings
+## Saving Settings
 
 Before starting the experiment, it is *strongly* recommended to save a
 profile for the current configuration of MARGO. By loading a saved
