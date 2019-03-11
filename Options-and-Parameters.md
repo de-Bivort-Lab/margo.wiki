@@ -240,11 +240,9 @@ illumination of all ROIs in the image.
     and drag in the camera preview window to select a region of the
     image at the target brightness.
 
-<figure style="text-align: center; margin-top: 50px; margin-bottom: 50px">
+<p align="center">
     <img src="images/vignette_correction/vignette_correction.png" style="width: 80%"/>
-    <figcaption class="center_cap" style="text-align: left">
-    </figcaption>
-</figure>
+</p>
 
 <br/>
 
@@ -271,11 +269,11 @@ Automatic Animal Behavior Annotator
 for manual annotation behaviors or fed back into MARGO or other tracking
 programs for independent validation of traces. We find that videos can generally be significantly compressed without substantial impact on tracking performance.
 
-<figure style="text-align: center; margin-top: 50px; margin-bottom: 50px">
-    <img src="images/options/video_compression.png" style="width: 50%"/>
-    <figcaption class="center_cap" style="text-align: left">
-    </figcaption>
-</figure>
+<br/>
+
+<p align="center"">
+    <img src="images/options/video_compression.png"/>
+</p>
 
 <br/>
 

@@ -13,7 +13,6 @@
    - [Save Path](#save-path)
 6. [Save Settings](#saving-settings)
 
-<br/>
 
 ## Overview
 
@@ -22,7 +21,6 @@ this workflow by progressively enabling downstream controls as each
 sequential step is completed. To access the next step in the workflow,
 the user must complete the preceding step. Loading settings from a saved *ExperimentData* object allows users to bypass much of the experiment setup.
 
-<br/>
 
 ## Confirm camera and camera mode
 
@@ -36,7 +34,6 @@ in the downstream steps can be sensitive to changes in exposure, shutter
 speed, and gain, it is strongly recommended that these settings are
 [manually configured](#camsettings) before continuing.
 
-<br/>
 
 ## ROI detection
 
@@ -56,7 +53,6 @@ conditions but requires the user to draw and position one or more ROI
 grids over the image. ROI detection modes can be switched under
 *Tracking* > *tracking parameters* > *ROI detection*.
 
-<br/>
 
 **Auto mode**
 
@@ -93,12 +89,24 @@ fails to pick up or inaccurately identifies one or more ROIs:
 
 -   [manually edit](#ROIediting) individual ROIs if needed
 
-![*figure 3.2.1* - Sample schematic (left) and ROI detection (right) of
-an arena optimized for automatic detection. Non-grid structure of arenas
-makes it unsuitable for grid detection mode. Automatic ROI detection
-records vertical asymmetry of ROIs. In a Y-shaped arena, recording the
-orientation makes it easy to infer endpoints of the maze
-arms.](images/Starting a New Experiment/ymaze_96mazes_isometric.pdf){width="85%"}
+</br>
+
+</br>
+
+<p align="center">
+    <img src="images/Starting a New Experiment/ymaze_96mazes_isometric.png">
+</p>
+
+</br>
+
+<p align="left">
+    Sample schematic (left) and ROI detection (right) of
+    an arena optimized for automatic detection. Non-grid structure of arenas
+    makes it unsuitable for grid detection mode. Automatic ROI detection
+    records vertical asymmetry of ROIs. In a Y-shaped arena, recording the
+    orientation makes it easy to infer endpoints of the maze
+    arms.
+</p>
 
 <br/>
 
@@ -124,15 +132,15 @@ be imaged simultaneously by the same camera. This works particularly
 well when imaging multiple well plates at the same time. Once finished
 editing grids, select *Accept* to save the ROI positions.
 
-
-<figure style="text-align: center; margin-top: 50px; margin-bottom: 50px">
-    <img src="images/Hardware Setup/Behavioral Arenas/ROIs_detected_1_trim.png">
-    <figcaption style="text-align: left; margin: 15px 30px 20px 30px">
-        ROI grid for on a multiwell plate. Grid lines define the bounds that each object can be tracked in.
-    </figcaption>
-</figure>
-
 <br/>
+
+<p align="center">
+    <img src="images/Hardware Setup/Behavioral Arenas/ROIs_detected_1_trim.png">
+</p>
+
+<p align="center">
+    ROI grid for on a multiwell plate. Grid lines define the bounds that each object can be tracked in.
+</p>
 
 ## Background referencing
 
@@ -165,7 +173,6 @@ threshold slider to set the reference image. *Note:* Rougly half or more
 of the ROIs at green should be sufficient to proceed to sampling noise
 statitics.
 
-<br/>
 
 ## Noise profiling
 
@@ -195,17 +202,15 @@ sensitive to noise during tracking. Noise sampling tips:
     threshold during sampling if noise threshold reference reset is
     constantly triggered during tracking
 
-<br/>
 
-## Experiment settings
+## Experiment Settings
 
 With the tracking setup complete, all that remains is to select the
 experiment to be run and, if necessary adjust a few settings before
 beginning tracking.
 
-<br/>
 
-### select experiment
+### Select experiment
 
 The experiment selection determines which experiment and data processing
 protocols to execute once tracking begins. If you only want to record
@@ -217,11 +222,10 @@ their hardware control schema and behavioral metrics recorded. Users can
 define their own [custom experiments]{#customexperiment} or select from
 a list of pre-defined protocols. More detailed explanations of the
 pre-defined experiments in MARGO see the [original MARGO
-publication](https://www.google.com).
+publication]().
 
-<br/>
 
-### parameters
+### Parameters
 
 If necessary, adjust the duration of tracking in hours, the number of
 reference samples per minute, and the number of reference samples to
@@ -230,9 +234,8 @@ customizable may be available under *experiment parameters*. Keep in
 mind not all protocols, including *Basic Tracking* will have any
 additional parameters to adjust.
 
-<br/>
 
-### labels
+### Labels
 
 Select *labels* to attach meta data to any particular range of ROIs. By
 default, MARGO has fields for recording genetic strain, sex, treatment
@@ -242,18 +245,16 @@ range or ROIs the label applies to, fill in the labels, and select
 *Accept*. Distinct categories can be entered in subsequent rows. *Note:*
 MARGO will auto-generate a file label from the first row of entries.
 
-<br/>
 
-### save path
+### Save path
 
 Browse to a parent directory for the MARGO output. MARGO will
 auto-generate a new directory within the chosen save path with the time
 stamp and label information for the experiment where it will save all
 raw and processed data.
 
-<br/>
 
-### Saving settings
+## Saving Settings
 
 Before starting the experiment, it is *strongly* recommended to save a
 profile for the current configuration of MARGO. By loading a saved
