@@ -112,7 +112,7 @@ To register an external display in MARGO:
 
 Examples of projector initialization and targeting can be found in the
 *Optomotor*, *Slow Phototaxis*, and *Temporal Phototaxis*
-experiments. 
+example experiments. 
 
 To use the mapping in custom experiments, run the following command to initialize the external display:
 
@@ -156,6 +156,6 @@ closed-loop control is beyond the scope of this manual, but sample
 implementations are available in:
 
 ```matlab
-../margo/experiments/Optomotor/run_optomotor.m
-../margo/experiments/Slow Phototaxis/run_slowphototaxis.m
+../margo/examples/Optomotor/run_optomotor.m
+../margo/examples/Slow Phototaxis/run_slowphototaxis.m
 ```

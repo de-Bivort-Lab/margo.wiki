@@ -14,7 +14,7 @@
 This tutorial will use the following sample video to demonstrate basic setup, parameter tweaking, and some of MARGO's utilities for a simple tracking experiment:
 
  ```
- ../margo/sample_videos/singletrack_48arena_high_contrast.mp4
+ ../margo/examples/sample_videos/singletrack_48arena_high_contrast.mp4
  ```
 
  ## Setting video input
