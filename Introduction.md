@@ -146,7 +146,7 @@ adaptors.
 
 **Video File**
 
-Switching the input source to video will replace the default camera input panel with the video input panel. MARGO supports the following *avi*, *m4v*, *mov*, *mpg*, and *wmv* formats. Videos should contain 8-bit mono, RGB, or YUV video data. To input a video:
+Switching the input source to video will replace the default camera input panel with the video input panel. MARGO supports the following *avi*, *m4v*, *mov*, *mp4*, *mpg*, and *wmv* formats but requires the appropriate video codecs to be installed and accessible by MATLAB. Videos should contain 8-bit mono, RGB, or YUV video data. To input a video:
 
 1. Select *Source* > *video file*
 2. Press *Select files* to select one or more video files
