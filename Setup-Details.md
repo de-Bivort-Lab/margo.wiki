@@ -54,7 +54,7 @@ grids over the image. ROI detection modes can be switched under
 *Tracking* > *tracking parameters* > *ROI detection*.
 
 
-**Auto mode**
+#### Auto mode
 
 Automatic ROI detection works by finding a threshold value that
 separates bright regions of the image from a dark background. Before
@@ -110,7 +110,7 @@ fails to pick up or inaccurately identifies one or more ROIs:
 
 <br/>
 
-**Grid mode**
+#### Grid mode
 
 Grid mode ROI detection avoids the need for using imaging tricks to
 assign ROIs but requires a little user input to make assignments. This

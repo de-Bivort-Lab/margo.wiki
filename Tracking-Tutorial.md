@@ -1,9 +1,10 @@
 ### Contents
+
 1. [Tutorial Overview](#tutorial-overview)
 2. [Setting Video Input](#setting-video-input)
 3. [Detect ROIs](#detect-rois)
 4. [Manually Edit ROIs (optional)](#manually-edit-rois-optional)
-4. [Initialize Reference](#initialize-reference)
+4. [Initialize Background Reference](#initialize-background-reference)
 5. [Sample Tracking](#sample-tracking)
 6. [Setting mm unit conversion (optional)](#set-mm-unit-conversion-optional)
 7. [Set Experiment Options](#set-experiment-options)
@@ -17,10 +18,22 @@ This tutorial will use the following sample video to demonstrate basic setup, pa
  ../margo/examples/sample_videos/singletrack_48arena_high_contrast.mp4
  ```
 
+ ## Quickstart reference
+
+ The workflow in MARGO will generally work top to bottom through the GUI. The controls will be progressively enabled to enforce the correct workflow. Refer to the image below at any time as a quick reminder of the mandatory GUI workflow.
+
+<figure style="text-align: center">
+    <img src="images/quickstart/quick_start_guide.png" style="width: 95%"/>
+    <figcaption class="center_cap" style="text-align: center">
+    </figcaption>
+</figure>
+
  ## Setting video input
 
+ For this tutorial we will use sample video file provided with MARGO. See [video inputs](https://github.com/de-Bivort-Lab/margo/wiki/Introduction#select-video-input) for additional details on initializing a *camera* or *video file* input.
+
 <p>
- 1. Switch the image input source to <i>video</i>
+ 1. MARGO defaults the video input source to camera. Switch the image input source to <i>video</i>
  </p>
 
 <figure style="text-align: left">
@@ -47,10 +60,18 @@ This tutorial will use the following sample video to demonstrate basic setup, pa
 
 ## Detect ROIs
 
+In this section we will divide the video into regions of interest (ROIs) for MARGO to track. MARGO conducts tracking separately for each ROI. The goal is to assign each arena to a separate ROI so that MARGO can maintain the identity of each fly during tracking by identifying which ROI it occupies. We can define a grid of ROIs manually (as demonstrated below) or automatically detect ROIs with image segregation. See [ROI detection](https://github.com/de-Bivort-Lab/margo/wiki/Setup-Details#roi-detection) for additional details on ROI detection modes and parameters.
+
+**Grid ROI detection**
+
 <p>
 1. Initiate ROI detection by clicking <i>Detect ROIs</i>
 <br/>  
 </p>
+
+<figure style="text-align: left">
+    <img src="images/setup_tutorial/click_detect_rois.png">
+    <br/>     <br/> </figure>
 
 <p>
 2. Click and drag a rectangle in the preview window to place a new ROI grid
@@ -62,19 +83,31 @@ This tutorial will use the following sample video to demonstrate basic setup, pa
 <br/> 
 </p>
 
+<figure style="text-align: left">
+    <img src="images/setup_tutorial/edit_roi_rows.png">
+    <br/>     <br/> </figure>
+
 <p>
-4. If necessary, adjust the positions of the individual grid corners
+4. If necessary, adjust the positions of the individual grid corners (lower left corner of the grid is adjusted in the example below)
 <br/><br/>
 </p>
-
 
 <figure style="text-align: left">
     <img src="images/setup_tutorial/grid_roi_detection.gif">
     <br/>     <br/> </figure>
 
+<p>
+5. At this point we could place additional grids by selecting the (+) control button, but a single grid will work for this example. Click *Accept* to confirm the location of ROIs.
+<br/><br/>
+</p>
+
+<figure style="text-align: left">
+    <img src="images/setup_tutorial/click_accept_rois.png">
+    <br/>     <br/> </figure>
+
 ## Manually edit ROIs (optional)
 
-Through the manual ROI editing option, we can add and remove ROIs. Inspection of the sample video shows that the flies in ROIs #28 and #35 never move over the duration of the video. To remove these ROIs from the tracking:
+Through the manual ROI editing option, we can add and remove ROIs. Inspection of the sample video shows that the flies in ROIs #28 and #35 never move over the duration of the video (these will be numbered once we access the ROI editor). To remove these ROIs from the tracking:
 
 <p style="text-align: left">
 1. Open the menual ROI editing utility by selecting <i>Options</i> > <i>edit ROIs</i>
@@ -92,7 +125,9 @@ Through the manual ROI editing option, we can add and remove ROIs. Inspection of
     <img src="images/setup_tutorial/roi_editing.gif">
     <br/>     <br/> </figure>
 
-## Initialize Reference
+## Initialize Background Reference
+
+MARGO isolates moving objects by removing the static background. The goal of this section is two-fold: 1) initialize an image of the background, which should ideally look something like the arenas with no flies and 2) ensure that the tracking threshold and the minimum/maximum blob area work are adjusted for good tracking. See [background referencing](https://github.com/de-Bivort-Lab/margo/wiki/Setup-Details#background-referencing) and [tracking parameters](https://github.com/de-Bivort-Lab/margo/wiki/Options-and-Parameters#tracking-parameters) for additional details. To initialize a background reference:
 
 <p style="text-align: left">
     1. Initialize background referencing by clicking <i>Initialize Reference</i>
@@ -103,7 +138,7 @@ Through the manual ROI editing option, we can add and remove ROIs. Inspection of
     <br/>     <br/> </figure>
 
 <p style="text-align: left">
-2. By default, the image preview will show the current background reference image. Switch the display mode to <i>threshold</i> to view the thresholded background subtraction image.
+2. By default, the image preview will show the current background reference image as it develops. Switch the display mode to <i>threshold</i> to view the thresholded background subtraction image. Keep in mind that we can refer back to the display menu to switch between views at any time.
 </p>
 
 <figure style="text-align: left;">
@@ -111,7 +146,7 @@ Through the manual ROI editing option, we can add and remove ROIs. Inspection of
     <br/>     <br/> </figure>
 
 <p style="text-align: left">
-3. Adjust the <i>Tracking Threshold</i> slider until a small amount background pixel noise remains. Low levels of background noise can easily be filtered out through by adjust the minimum blob size. Setting the tracking threshold as low as possible ensures that the tracked objects are as large as possible.
+3. By default, the tracking threshold will attempt to automatically adjust to an initial value (in this case 32 on a scale 0-255) Adjust the <i>Tracking Threshold</i> slider until a small amount background pixel noise remains. The goal here is to allow the fly blobs to be as large as possible by reducing the threshold, without reducing it so much that background noise interferes with tracking. Set the threshold value to <b>3</b> for an example of bad thresholding (the tracking should break down at this point). Gradually increase the threshold to <b>18</b> to watch the foreground separation improve.
 </p>
 
 <figure style="text-align: left">
@@ -119,7 +154,15 @@ Through the manual ROI editing option, we can add and remove ROIs. Inspection of
     <br/>     <br/> </figure>
 
 <p style="text-align: left">
-4. Overlay trace IDs and use the <i>Display</i> menu to view to inspect the background reference image as it develops (optional).
+4. (optional) Minimum and maximum blob area define the bounds for how small/large tracked objects can be. The default minimum maximum blob area (5 and 150) work well for this sample. Looking closely, we can see that a small amount of blobs from background pixel noise remain with the threshold set to 18. This noise is ignored by the tracking because the noise blobs are below the minimum allowed blob area. Try temporarily adjusting the minimum blob size to 1 for an example of the bounds being set too permissively (tracking should start to pick up background noise). Reset the minimum area to 5 and adjust the maximum to 20 for an example of the bounds being set too exclusively (tracking should should stop following flies). Reset the bounds to 5 and 150 to re-establish tracking.
+</p>
+
+<figure style="text-align: left">
+    <img src="images/setup_tutorial/min_max_blob_examples.png">
+    <br/>     <br/> </figure>
+
+<p style="text-align: left">
+5. (optional) Select <i>View</i> > <i>trace ID numbers</i> to visualize object identity assignment in real time and use the <i>Display</i> menu to view to inspect the background reference image as it develops.
 </p>
 
 <figure style="text-align: left">
@@ -136,8 +179,10 @@ Through the manual ROI editing option, we can add and remove ROIs. Inspection of
 
 ## Sample Tracking
 
+MARGO collects a sample of the number of above threshold pixels during "clean" tracking prior to recording to serve as a basis for comparison later. If the distribution of above threshold pixels substantially deviates from this sample during recording, the background reference is automatically reacquired to ensure the quality of tracking. The goal of this section is acquire this sample and visually inspect the tracking to ensure that it is representative of clean tracking. See [noise profiling](https://github.com/de-Bivort-Lab/margo/wiki/Setup-Details#noise-profiling) for additional details on disabling or adjusting noise sampling. To sample the tracking:
+
 <p style="text-align: left">
-1. Initialize above threshold pixel distribution sampling by clicking <i>Sample Tracking</i>
+1. Initialize the above threshold pixel distribution sampling by clicking <i>Sample Tracking</i>
 </p>
 
 <figure style="text-align: left">
@@ -145,7 +190,7 @@ Through the manual ROI editing option, we can add and remove ROIs. Inspection of
     <br/>     <br/> </figure>
 
 <p style="text-align: left">
-2. By default, the thresholded background subtraction image is sampled across 100 frames. Once the sampling is complete, the <i>Experiment</i> control panel will be enabled.
+2. The display mode will automatically switch to show the thresholded tracking image. Watch the tracking to ensure that it is representative of good tracking (i.e. object blobs are clearly visible and background noise is not tracked). If necessary, repeat the background inititialization or adjust the tracking parameters until satisfied with the tracking. By default the thresholded background subtraction image is sampled across 100 frames. Once the sampling is complete, the <i>Experiment</i> control panel will be enabled.
 </p>
 
 <figure style="text-align: left">
