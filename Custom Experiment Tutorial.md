@@ -17,7 +17,7 @@
 
 Every tracking protocol (eg. *Basic Tracking*, *Circadian* or *Y-maze*)
 follows the same simple workflow consisting of a run file and optional parameter gui and analysis functions. An example of a custom experiment is shown below by
-building off of MARGO's basic tracking protocol for the found in `../margo/experiments/Basic Tracking/`.
+building off of MARGO's basic tracking protocol for the found in `./margo/experiments/Basic Tracking/`.
 
 For the purposes of this tutorial, our goal will be to modify the basic tracking to add some functionality that will trigger turn on a light for any animal that comes within some minimum distance of the center of its ROI. Assume we have a behavioral configuration with multiple separate arenas and a small LED centered under each arena with all LEDs controlled by a single Arduino microcontroller recognized by MARGO as a serial COM device. Also assume that each ROI contains only one animal and that stimulus is binary (i.e. the LED can only be on or off). An animal receives a stimulus on any frame where it is within the minimum distance and receives no stimulus when it is not. 
 
@@ -63,9 +63,9 @@ The `gui_handles` struct contains all the MATLAB UI handles in MARGO's GUI. For 
 We can generate a template for a new custom experiment from the MARGO GUI under **File > new custom experiment** and enter a name for the new experimental protocol. We'll choose the name **center_stim** for this tutorial. Once completed, MARGO will create a new directory and two new files for the new protocol:
 
 ```
-    ../margo/experiments/center_stim/
-    ../margo/experiments/center_stim/run_center_stim.m
-    ../margo/experiments/center_stim/analyze_center_stim.m
+    ./margo/experiments/center_stim/
+    ./margo/experiments/center_stim/run_center_stim.m
+    ./margo/experiments/center_stim/analyze_center_stim.m
 ```
 
 By structuring the directory and files this way, MARGO will detect a new protocol with the name we specified and functions to run the acquisition and analysis for the experiment. Upon opening, MARGO looks for keyword tags in the m-file names within each experiment directory to assign specific functionality to each file.

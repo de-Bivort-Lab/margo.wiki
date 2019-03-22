@@ -2,7 +2,7 @@
 
 1. [Overview](#overview)
 2. [Raw data](#raw-data)
-3. [ExperimentData Object (expmt)](#experimentdata-object-expmt)
+3. [ExperimentData Object (expmt)](#the-experimentdata-object-expmt)
    - [Meta data](#experiment-meta-data)
    - [Memory mapped raw data](#memory-mapped-raw-data)
    - [Subfields](#experimentdata-subfield-details)
@@ -64,12 +64,12 @@ data fields:
 
 ## The ExperimentData object (expmt)
 
-A single object, ExperimentData, allows the user to access all raw and
-processed data output. The master data container is saved to a .mat file
+A single object, *ExperimentData*, allows the user to access all raw and
+processed data output. The object is saved to a .mat file
 in an auto-generated, time-stamped directory under the save directory.
-The ExperimentData master data container can be easily loaded into
+The *ExperimentData* object can be easily loaded into
 MATLAB and is a convenient way to browse and manipulate all the data.
-ExperimentData contains four core properties:
+*ExperimentData* contains four core properties:
 
 1.  Data - Contains custom *RawDataField* objects which contain meta
     data about the raw data files and allow the user to dynamically
@@ -81,11 +81,11 @@ ExperimentData contains four core properties:
     associated meta data.
 
 See the expmt [subfield tables](#experimentdata-subfield-details) for a complete details of the contents of
-the ExperimentData object.
+the *ExperimentData* object.
 
 ### Experiment meta data
 
-All meta data from the experiment is saved to the master data container
+All meta data from the experiment is saved to the *ExperimentData* object
 during initialization of tracking. By default, MARGO records the
 following meta data:
 
@@ -101,7 +101,7 @@ following meta data:
 ### Memory mapped raw data
 
 Raw data files can be accessed and de-accessed through the
-ExperimentData master data container through the use of a custom
+*ExperimentData* object through the use of a custom
 *RawDataMap* object. These objects are built on top of MATLAB's [memory
 maps](https://www.mathworks.com/help/matlab/ref/memmapfile.html), for
 efficient access of large binary data files. Although MARGO has a much
@@ -165,7 +165,7 @@ Struct of meta data for the experiment such as ROI data, label info, background 
 |num_frames|int: number of frames recorded | none|
 |num_traces|int: number of individual traces tracked| none|
 |options| struct: post-processing options | areathresh, bouts, bootstrap, disable, handedness, raw, regress, save, slide|
-|path|struct: file path information for the parent ExperimentData object|dir, name, full, fig|
+|path|struct: file path information for the parent *ExperimentData* object|dir, name, full, fig|
 |ref|struct: background reference image and parameters | cen, ct, im, last_update, stack, t, thresh, update|
 |roi|struct: ROI positions and other meta data|bounds, centers, corners, im, mask, mode, n, orientation, pixIdx, (optional: cam_dist, col, grid, row, shape, tform, vec)|
 |sex| string: sex of the first labeled group|
@@ -245,7 +245,7 @@ MARGO will execute an analyze file for the accompanying run file upon
 finishing tracking. Processing times can vary greatly depending on your
 computer and the size of the raw data files. Once analysis is complete,
 the user will be given the option to view raw centroid data. At this
-point, the ExperimentData master can be loaded into the MATLAB
+point, the *ExperimentData* master can be loaded into the MATLAB
 workspace by copying and executing the command printed to the command
 window or by browsing to the save directory and manually loading the
 file.
@@ -261,9 +261,9 @@ directory containing all files to be reprocessed. Once a parent
 directory is selected, the function will search recursively through all
 directories underneath for any .mat files. An optional keyword can be
 provided to restrict the query to file names containing the keyword
-argument. The name proptery of ExperimentData is used to query and
+argument. The name property of *ExperimentData* is used to query and
 execute to the accompanying analyze file for each file sequentially.
-This means that ExperimentData files of many different types can be
+This means that *ExperimentData* files of many different types can be
 processed together in batches. The following name-value pairs can be set
 to customize the analysis:
 
@@ -296,7 +296,7 @@ container.
 
 Users will be prompted to browse raw trace data upon tracking
 completion. Select *browse traces* to open a simple GUI for plotting
-centroid data. Traces from any ExperimentData master data container
+centroid data. Traces from any *ExperimentData* object
 can be browsed at anytime by loading the .mat file and running:
 
 ```matlab
