@@ -231,6 +231,8 @@ By default MARGO will measure distances in pixels. By measuring the pixel length
 
 ## Set experiment options
 
+The goal of this section is to set some meta data for the experiment and assign labels to each ROI. The *Experiment* UI panel also includes options to adjust the duration of the experiment and background referencing parameters, but the default parameter values should work fine for this tutorial. See [experiment settings](https://github.com/de-Bivort-Lab/margo/wiki/Setup-Details#experiment-settings) for additional details.
+
 <p style="text-align: left">
 1. Set labels for the ROIs information by clicking <i>Enter Labels</i>
 </p>
@@ -240,7 +242,7 @@ By default MARGO will measure distances in pixels. By measuring the pixel length
     <br/>     <br/> </figure>
 
 <p style="text-align: left">
-2. Label the flies in the first half of the ROIs as <i>female</i> and the second half as <i>male</i>
+2. Label the sex of the flies in the first half of the ROIs as <i>female</i> by changing "ROI End" to 24. Clicking onto the second row will autopopulate labels for the remaining ROIs. Then label remaining ROIs as <i>male</i>. Click <i>Accept Label</i> to confirm the labels and exit.
 </p>
 
 <figure style="text-align: left">
@@ -248,17 +250,52 @@ By default MARGO will measure distances in pixels. By measuring the pixel length
     <br/>     <br/> </figure>
 
 <p style="text-align: left">
-3. Set the save directory by clicking <i>Select Save Location</i>
+3. Set the save directory by clicking <i>Select Save Location</i>.
 </p>
 
 <figure style="text-align: left">
     <img src="images/setup_tutorial/click_save_path.png">
     <br/>     <br/> </figure>
 
-## Start tracking
+## Save configuration preset (optional)
+
+At any point, we can save the GUI configuration to file be loaded in at a later time. Saving configurations is particularly useful when conducting multiple experiments of a similar type. Configuration presets **save**:
+
+- Parameter settings
+- Hardware settings
+- Experiment meta data
+
+Due to need for precise measurements of the following items in every experiment, presets **do not save**:
+
+- ROI positions
+- Background reference images
+- Noise sampling
+
+To save a new preset:
 
 <p style="text-align: left">
-1. Click the play button to initiate tracking
+1. Select <i>File</i> > <i>save new preset</i>.
+</p>
+
+<figure style="text-align: left">
+    <img src="images/setup_tutorial/save_new_preset.png">
+    <br/>     <br/> </figure>
+
+<p style="text-align: left">
+2. Save the new preset to the default MARGO profiles for easy access later.
+<br/>
+</p>
+
+```
+../margo/profiles/setup_tutorial.mat
+```
+
+## Start tracking
+
+MARGO is ready to begin tracking with the basic setup configured. Any of the above steps can be repeated and additional parameters can be configured to optimize MARGO to your experiment. To initiate tracking:
+
+<p style="text-align: left">
+1. Click the play button to initiate tracking.
 <br/>
 </p>
 
@@ -266,10 +303,53 @@ By default MARGO will measure distances in pixels. By measuring the pixel length
     <img src="images/setup_tutorial/expmt_control_panel.png">
     <br/>     <br/> </figure>
 
+
 <p style="text-align: left">
-2. Wait for tracking to complete. Preview window display mode and tracking parameters can be adjusted in during tracking. Tracking can be terminated early by selecting the stop button, at which point the tracking data can be saved or deleted.
+3. Save the new preset to the default MARGO profiles for easy access later.
+<br/>
+</p>
+
+<p style="text-align: left">
+2. (optional) Tracking can be canceled at any time, either to end tracking prior to the end of the video/experiment duration or to return to the experiment configuration. For the purposes of this tutorial, let's assume that we made a mistake in labeling the flies and want to go back and fix the mistake (some GUI utilities, including the labeling utility, are disabled during tracking). Click the stop button to stop tracking.
+<br/>
+</p>
+
+<figure style="text-align: left">
+    <img src="images/setup_tutorial/click_stop_expmt.png">
+    <br/>     <br/> </figure>
+
+<p style="text-align: left">
+3. (optional) Select <i>Delete</i> when prompted to save or delete the data. Opting to delete the data will delete the raw data collected up to that point and restore the GUI to its state just prior to tracking. With the <i>Enter Labels</i> option re-enabled, we can correct the mistake and restart tracking.Opting to <i>Save</i> the data would save all the raw data up to that point and conclude tracking, at which point the GUI would re-initialize to its default state for the next tracking session.
+<br/>
+</p>
+
+<figure style="text-align: left">
+    <img src="images/setup_tutorial/click_delete_data.png">
+    <br/>     <br/> </figure>
+
+<p style="text-align: left">
+4. Wait for tracking to complete (restart tracking with the play button if you completed steps 2-3). Preview window display mode and tracking parameters can be adjusted in during tracking. Tracking can be terminated early by selecting the stop button, at which point the tracking data can be saved or deleted.
 </p>
 
 <figure style="text-align: left">
     <img src="images/setup_tutorial/start_tracking.gif">
     <br/>     <br/> </figure>
+
+<p style="text-align: left">
+5. (optional) Once tracking is complete, MARGO will prompt us to preview the raw centroid traces. Select <i>OK</i> to launch the trace browser window. 
+</p>
+
+<figure style="text-align: left">
+    <img src="images/setup_tutorial/click_plot_traces.png">
+    <br/>     <br/> </figure>
+
+<p style="text-align: left">
+6. (optional) Preview raw trace data in the trace browser. Cycle through ROIs using the <i><<</i> and <i>>></i> buttons or manually enter an ROI number in the box at the top of each plot. The raw speed traces for the corresponding ROIs are displayed below each plot. Cycle through frames using the slider bar under each speed trace plot.
+</p>
+
+<figure style="text-align: left">
+    <img src="images/setup_tutorial/plot_trace_gui.png">
+    <br/>     <br/> </figure>
+
+## Next Steps
+
