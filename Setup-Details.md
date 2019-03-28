@@ -16,7 +16,7 @@
 
 ## Overview
 
-This section provides additional details on the individual steps in the experiment setup process to . MARGO's user interface enforces
+This section provides additional details on the individual steps in the experiment setup process. MARGO's user interface enforces
 this workflow by progressively enabling downstream controls as each
 sequential step is completed. To access the next step in the workflow,
 the user must complete the preceding step. Loading settings from a saved *ExperimentData* object allows users to bypass much of the experiment setup.

@@ -63,7 +63,7 @@ margo
 
 ## Getting started
 
-We recommend that new users read the MARGO [overview](##experimental-workflow) below for general understanding of how MARGO works and follow the [sample tracking tutorial](https://github.com/de-Bivort-Lab/margo/wiki/Tracking-Tutorial) included in this documentation for more complete instructions on establishing tracking in MARGO.
+We recommend that new users read the MARGO [overview](#overview) below for general understanding of how MARGO works and follow the [sample tracking tutorial](https://github.com/de-Bivort-Lab/margo/wiki/Tracking-Tutorial) included in this documentation for more complete instructions on establishing tracking in MARGO.
 
 ## Overview
 

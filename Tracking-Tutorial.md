@@ -23,7 +23,7 @@ This tutorial will use the following sample video to demonstrate basic setup, pa
  The workflow in MARGO will generally work top to bottom through the GUI. The controls will be progressively enabled to enforce the correct workflow. Refer to the image below at any time as a quick reminder of the mandatory GUI workflow.
 
 <figure style="text-align: center">
-    <img src="images/quickstart/quick_start_guide.png" style="width: 95%"/>
+    <img src="images/quickstart/quick_start_guide.png" style="width: 90%"/>
     <figcaption class="center_cap" style="text-align: center">
     </figcaption>
 </figure>
