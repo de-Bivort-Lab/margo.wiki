@@ -32,7 +32,7 @@ is also a good to preview the camera and adjust any other camera
 settings if necessary. Because the tracking and ROI thresholds selected
 in the downstream steps can be sensitive to changes in exposure, shutter
 speed, and gain, it is strongly recommended that these settings are
-[manually configured](#camsettings) before continuing.
+[manually configured](https://github.com/de-Bivort-Lab/margo/wiki/Hardware#camera-settings) before continuing.
 
 
 ## ROI detection

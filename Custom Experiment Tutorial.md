@@ -297,7 +297,7 @@ fwrite(expmt.hardware.COM.aux, char(trackDat.stimulus), 'uchar');
 
 Defining a custom analysis routine enables automatic pre-processing and analysis of MARGO data to be toggled from the output options menu in the MARGO GUI under **Options > output**. Toggling the `enable` option tells MARGO to automatically execute an experimental protocol's analyze m-file immediately following tracking. 
 
-By defaults, the analysis template consists of the `autoDataProcess` routine which conducts additional pre-processing and analyses from the centroid data based on the options selected in the MARGO GUI's [output options](https://www.debivortlab.org/margo/outputs.html) menu:
+By defaults, the analysis template consists of the `autoDataProcess` routine which conducts additional pre-processing and analyses from the centroid data based on the options selected in the MARGO GUI's [output options](https://github.com/de-Bivort-Lab/margo/wiki/Options-and-Parameters#output-options) menu:
 
 - parses traces into discreet movement bouts
 - models fisheye lens distortion

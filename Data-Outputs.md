@@ -3,17 +3,17 @@
 1. [Overview](#overview)
 2. [Raw data](#raw-data)
 3. [ExperimentData Object (expmt)](#the-experimentdata-object-expmt)
-   - [Meta data](#experiment-meta-data)
-   - [Memory mapped raw data](#memory-mapped-raw-data)
-   - [Subfields](#experimentdata-subfield-details)
-      - [Raw Data (expmt.data)](#raw-data-expmt.data)
-      - [Meta Data (expmt.meta)](#meta-data-expmt.meta)
-      - [Hardware (expmt.hardware)](#hardware-expmt.hardware)
-      - [Parameters (expmt.parameters)](#parameters-expmt.parameters)
-   - [Auto-processed Centroid Features](#auto-processed-centroid-features)
+    - [Meta data](#experiment-meta-data)
+    - [Memory mapped raw data](#memory-mapped-raw-data)
+    - [Subfields](#experimentdata-subfield-details)
+    - [Raw Data (expmt.data)](#raw-data-expmt.data)
+    - [Meta Data (expmt.meta)](#meta-data-expmt.meta)
+    - [Hardware (expmt.hardware)](#hardware-expmt.hardware)
+    - [Parameters (expmt.parameters)](#parameters-expmt.parameters)
+    - [Auto-processed Centroid Features](#auto-processed-centroid-features)
 4. [Running Analysis](#running-analysis)
 5. [Figures](#figures)
-   - [Raw trace browser](#raw-trace-browser)
+    - [Raw trace browser](#raw-trace-browser)
 
 ## Overview
 
@@ -37,11 +37,11 @@ data fields:
 <br/>
 
 <p style="text-align: center; margin-top: 50px; margin-bottom: 10px">
-    <u>Name-Value pairs for analyze_multiFile</u>
+ <u>Name-Value pairs for analyze_multiFile</u>
 </p>
 <p style="text-align: center; margin-top: 0px; margin-bottom: 30px">
-    N = number of frames<br/>
-    M = number of ROIs
+ N = number of frames<br/>
+ M = number of ROIs
 </p>
 
 | Name | Description | Dimensions | Data Type | Default Output |
@@ -71,14 +71,14 @@ The *ExperimentData* object can be easily loaded into
 MATLAB and is a convenient way to browse and manipulate all the data.
 *ExperimentData* contains four core properties:
 
-1.  Data - Contains custom *RawDataField* objects which contain meta
-    data about the raw data files and allow the user to dynamically
-    access raw data from the files.
-2.  Meta - Contains experiment meta data (e.g. ROIs, background
-    references, labels, file path information).
-3.  Parameters - Contains all experimental parameters and their values.
-4.  Hardware - Contains hardware objects (e.g. cameras, displays) and
-    associated meta data.
+1. Data - Contains custom *RawDataField* objects which contain meta
+ data about the raw data files and allow the user to dynamically
+ access raw data from the files.
+2. Meta - Contains experiment meta data (e.g. ROIs, background
+ references, labels, file path information).
+3. Parameters - Contains all experimental parameters and their values.
+4. Hardware - Contains hardware objects (e.g. cameras, displays) and
+ associated meta data.
 
 See the expmt [subfield tables](#experimentdata-subfield-details) for a complete details of the contents of
 the *ExperimentData* object.
@@ -89,14 +89,14 @@ All meta data from the experiment is saved to the *ExperimentData* object
 during initialization of tracking. By default, MARGO records the
 following meta data:
 
--   time, date, and duration
--   ROI position and dimensions
--   label meta data
--   camera and other hardware settings
--   referencing and tracking parameters
--   imaging noise statistics
--   raw data file paths, format, and dimensions
--   protocol specific parameters
+- time, date, and duration
+- ROI position and dimensions
+- label meta data
+- camera and other hardware settings
+- referencing and tracking parameters
+- imaging noise statistics
+- raw data file paths, format, and dimensions
+- protocol specific parameters
 
 ### Memory mapped raw data
 
@@ -184,7 +184,7 @@ Struct of hardware devices detected by MARGO and available configurations.
 
 |Field|Description|Subfields|
 |---|---|---|
-|cam|stuct: video input objects and associated parameters | activeID, AdaptorName,  bitDepth, DeviceInfo, calibrate, calibration, DeviceIDs, frame_rate, settings, src, vid|
+|cam|stuct: video input objects and associated parameters | activeID, AdaptorName, bitDepth, DeviceInfo, calibrate, calibration, DeviceIDs, frame_rate, settings, src, vid|
 |COM|struct: serial COM objects, COM ports, and associated parameters | aux, light, ports||light| struct: illumination panel light levels| infrared, white|
 |projector|struct: displays detected through psychtoolbox and associated parameters|reg_params, Fx, Fy|
 |screen| struct: psychtoolbox parameters for the active display| ifi, screenNumber, vbl, waitframes, window, windowRect, xCenter, yCenter|
@@ -250,7 +250,7 @@ workspace by copying and executing the command printed to the command
 window or by browsing to the save directory and manually loading the
 file.
 
-Users may wish to try processing the data multiple different ways or set
+Users may wish to try processing the data multiple ways or set
 optional processing flags or parameters. For this reason, MARGO has
 functions for re-processing data files, repairing broken references to
 raw data files, and setting optional processing flags.
@@ -268,14 +268,14 @@ processed together in batches. The following name-value pairs can be set
 to customize the analysis:
 
 <p style="text-align: center; margin-top: 50px; margin-bottom: 30px">
-    <b>Name-Value pairs for analyze_multiFile</b>
+ <b>Name-Value pairs for analyze_multiFile</b>
 </p>
 
 | Name | Description | Values | Default | Data Types|
 |------|-------------|--------|---------|-----------|
 | Keyword| Restricts file search to .mat files containing keyword| *any string* |none | string |
 | Save | Toggles figure and file saving | true, false | true | binary
-| Raw | Sets raw data files to be generated from centroid trace features |'Speed',  'Direction', 'Theta', 'Radius'| none | string, cell array of strings
+| Raw | Sets raw data files to be generated from centroid trace features |'Speed', 'Direction', 'Theta', 'Radius'| none | string, cell array of strings
 | Bootstrap|Toggles parsing speed data into discreet bouts for bootstrap resampling|true, false | false | binary |
 | Regress | Toggles correction of speed data by regressing out lens distortion | true, false | false | binary |
 | Handedness | Toggles extrapolation of handedness metrics from centroid traces | true, false | false | binary |
@@ -305,7 +305,7 @@ plotTraces(expmt)
 ```
 
 <figure style="text-align: center">
-    <img src="images/outputs/trace_browser.png" style="width: 95%"/>
-    <figcaption class="center_cap" style="text-align: center">
-    </figcaption>
+ <img src="images/outputs/trace_browser.png" style="width: 95%"/>
+ <figcaption class="center_cap" style="text-align: center">
+ </figcaption>
 </figure>

@@ -115,7 +115,7 @@ are properly setup for tracking. The following are good guidelines for configuri
 ### Camera detection
 
 Camera support in MARGO is built on MATLAB's Image Acquisition Toolbox.
-Before a camera can be detected by MARGO, the associated the associated
+Before a camera can be detected by MARGO, the associated
 MATLAB camera adaptors must first be installed. The appropriate adaptor
 to install will depend on the camera manufucturer. See MATLAB's tutorial
 for complete instructions on [installing MATLAB camera support
@@ -169,7 +169,7 @@ Programmable input/ouput control boards such as [Arduino microcontrollers](https
 
 ### Light Panel COM
 
-We use a customly programmed [Teensy microcontrollers]() to control a dual-color LED illumination board with independently controllable visible and infrared light. To select and write values to an illumination control board.
+We use a customly programmed [Teensy microcontrollers](https://www.pjrc.com/teensy/) to control a dual-color LED illumination board with independently controllable visible and infrared light. To select and write values to an illumination control board.
 
 1. Select a COM port from the lighting control panel drop-down menu
 2. Edit the white and/or infrared intensity (0-100)

@@ -22,10 +22,10 @@ ROIs using an external display or projector. To get started displaying visual st
 
  Visual stimuli can be
 crafted and displayed with
-[Psychtoolbox](http://psychtoolbox.org/overview/), a freely-available,
+[Psychtoolbox](http://psychtoolbox.org/overview), a freely-available,
 MATLAB based software package for psychology and neuroscience research.
 Psychtoolbox is not included with MARGO and must be [downloaded and
-installed](http://psychtoolbox.org/download/) separately. Psychtoolbox
+installed](http://psychtoolbox.org/download) separately. Psychtoolbox
 is an powerful and expansive package developed by Mario
 Kleiner. See one of the many [online
 resources](http://peterscarfe.com/ptbtutorials.html) to learn how to
@@ -39,19 +39,6 @@ off-center so the behavioral platform is visible to both the camera and
 projector. Equipping a long-pass filter to the camera allows tracking
 done in infrared without interference from the projector.
 
-<figure style="text-align: center; margin-top: 50px; margin-bottom: 50px">
-    <img src="images/svg_converts/proj_schematic.svg" style=" width: 80%">
-    <figcaption style="text-align: left; margin: 15px 30px 20px 30px">
-        Sample schematic of projector behavioral box. An
-        external long-pass filter can be rotated in and out of the imaging path
-        allowing the camera to switch between imaging only infrared light and
-        imaging both infrared and visible light. The overhead projector targets
-        individual ROIs underneath by projecting visual stimuli on a diffuser
-        film on the floor of the behavioral
-        arenas.
-    </figcaption>
-</figure>
-
 In order to accurately target objects within the camera's field of view
 with the projector, a mapping must be made between the pixel coordinates
 of both the camera and projector. MARGO creates this mapping by tracking
@@ -60,6 +47,19 @@ work, the projection must be visible to the camera during registration
 but invisible to the camera during tracking. Mounting a long-pass filter
 on a swivel makes it easy to switch between the two without disturbing
 the camera.
+
+<figure style="text-align: center; margin-top: 50px; margin-bottom: 50px">
+    <img src="images/svg_converts/proj_schematic.svg" style=" width: 80%">
+    <figcaption style="text-align: left; margin: 15px 30px 20px 30px">
+        <b>Sample schematic of projector behavioral box</b>. An
+        external long-pass filter can be rotated in and out of the imaging path
+        allowing the camera to switch between imaging only infrared light and
+        imaging both infrared and visible light. The overhead projector targets
+        individual ROIs underneath by projecting visual stimuli on a diffuser
+        film on the floor of the behavioral
+        arenas.
+    </figcaption>
+</figure>
 
 ## Display Registration
 
