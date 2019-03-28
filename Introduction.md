@@ -29,16 +29,23 @@ MARGO requires on [Psychtoolbox 3](http://psychtoolbox.org/) for support of exte
 
 ### MARGO installation
 
-The MARGO repository can be cloned via the github UI by downloading and extracting a zip file of the repository (*Clone or Download* > *Download ZIP*) or via the git command line API with the following command:
+<p text-align="left">
+1. The MARGO repository can be cloned via the github UI by downloading and extracting a zip file of the repository (<i>Clone or Download</i> > <i>Download ZIP</i>) <ins>OR</ins> clone via the git command line API with the following command:
+</p>
+
 ```
 git clone https://github.com/de-Bivort-Lab/margo.git
 ```
 
-After cloning the repository, add the MARGO directory to MATLAB's path by navigating to the margo directory and running:
+<p text-align="left">
+2. After cloning the repository, add the MARGO directory to MATLAB's path by navigating to the margo directory and running:
+</p>
 
 ```
-add(genpath(margo));
+addpath(genpath(pwd));
 ```
+
+<ins>OR</ins>
 
 Alternatively, permanently add MARGO and all sub folders to the MATLAB path by adding by running:
 
@@ -46,21 +53,17 @@ Alternatively, permanently add MARGO and all sub folders to the MATLAB path by a
 pathtool
 ```
 
-Once the margo directory is added to the MATLAB path, launch the GUI from the command line:
+<p text-align="left">
+3. Once the margo directory is added to the MATLAB path, launch the GUI from the command line:
+</p>
 
 ```matlab
 margo
 ```
 
-## Quickstart Guide
+## Getting started
 
-We recommend that new users read about MARGO's [experimental workflow](##experimental-workflow) and follow the sample tracking tutorial included in this documentation for more complete instructions on getting started in MARGO.
-
-<figure style="text-align: center">
-    <img src="images/quickstart/quick_start_guide.png" style="width: 95%"/>
-    <figcaption class="center_cap" style="text-align: center">
-    </figcaption>
-</figure>
+We recommend that new users read the MARGO [overview](##experimental-workflow) below for general understanding of how MARGO works and follow the [sample tracking tutorial](https://github.com/de-Bivort-Lab/margo/wiki/Tracking-Tutorial) included in this documentation for more complete instructions on establishing tracking in MARGO.
 
 ## Overview
 
