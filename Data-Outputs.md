@@ -12,7 +12,11 @@
     - [Parameters (expmt.parameters)](#parameters-expmt.parameters)
     - [Auto-processed Centroid Features](#auto-processed-centroid-features)
 4. [Running Analysis](#running-analysis)
-5. [Figures](#figures)
+5. [Beyond MATLAB]()
+    - [Binary data]()
+    - [Export raw data to CSV]()
+    - [Export meta data to JSON]() 
+6. [Figures](#figures)
     - [Raw trace browser](#raw-trace-browser)
 
 ## Overview
@@ -283,6 +287,160 @@ to customize the analysis:
 | AreaThresh | Toggles calculating individual area thresh for parsing floor/ceiling bouts | true, false | false | binary
 
 <br/>
+
+## Using MARGO Data without MATLAB
+
+The *ExperimentData* object and the custom *RawDataMap* methods used to read the raw binary data files cannot operate outside of the MATLAB environment. This section will explain how to export MARGO data to file formats that are friendly to other languages and how to the read the raw data and experiment meta data outside of MATLAB.
+
+### Reading binary data files
+
+Binary data files are essentially formatted as a long sequence of bits. Accurately reading binary data requires:
+
+1. Knowing the original format used to write the data
+2. The original dimensionality of the data (see **important** note below)
+
+The data format tells us how many bits make up each number in the file (e.g. 32-bit) and how to interpret those bits into a number (e.g. uint32, an unsigned 32-bit integer). The dimensionality tells us how to structure the data (i.e how many rows, columns, pages etc). By default, binary files are read as a long one-dimensional vector.
+
+MARGO stores meta data about each binary data file in the *ExperimentData* object (see below for accessing meta data outside MATLAB) for each experiment under the `precision` and `dim` properties of the *RawDataField* associated with each binary file. 
+
+```Matlab
+>> expmt.data.centroid
+
+ans = 
+
+  258x2x10 RawDataField array with properties:
+
+          raw: [258x2x10 RawDataMap]
+         path: 'C:/Users/deBivortLab/Documents/MATLAB/margo_data/...
+          fID: 7
+          dim: [258 2 10]
+    precision: 'single'
+```
+
+An example of reading the data in MATLAB is shown below. Note that the first and last dimensions have to be swapped to get the data in the correct format:
+
+```Matlab
+% get binary file meta data
+dim = expmt.data.centroid.dim;
+bin_path = expmt.data.centroid.path;
+precision = expmt.data.centroid.precision;
+
+% flip the first and list dimensions (see the note below)
+dim = dim([3 2 1]);
+num_elements = prod(dim);
+
+% specify precision in the format [write_prcn => read_prcn]
+precision = [precision '=>' precision];
+
+% open and read the binary file
+centroids = fread(fopen(bin_path), num_elements, precision);
+
+% reshape the data into the original dimensions
+centroids = reshape(centroids, dim);
+```
+
+#### Binary data read functions
+
+Most languages have functions for reading & writing binary data files that allow users to specify the format of the data. The table below offers some examples of functions from commonly used languages.
+
+| language | function |
+|---|---|
+| MATLAB | fread |
+|Python| numpy.fromfile |
+| R | readBin |
+| C/C++ | fread, fscanf |
+
+
+#### Important note about dimensionality
+
+For readability, MARGO's *RawDataField* swaps the first dimension of the raw data (number of traces) with the last dimension (number of frames) as the data is returned and as the dimensionality is reported. This means that structuring the data correctly requires *flipping* the first and last dimensions. For example:
+
+```Matlab
+% (left) dimensions as recorded in meta data, (right) dimensionality of the binary file
+[258x2x10] -> [10x2x250]
+```
+
+### Exporting raw data to CSV
+
+Raw data from experiments can be converted from binary data (.bin) to delimited text (.csv) in batch. To convert data to CSV:
+
+<p style="text-align: left">
+1. From the GUI, select <i>File</i> > <i>export</i> > <i>raw data to .csv</i>
+<br/>
+</p>
+
+<figure style="text-align: left">
+    <img src="images/setup_tutorial/file_export_to_csv.png">
+    <br/>     <br/> </figure>
+
+<p style="text-align: left">
+2. Browse to and select the parent folder containing the file(s) to convert. In this example, all raw data files in the <code>margo_data</code> folder and all of its folders will be exported.
+<br/>
+</p>
+
+<figure style="text-align: left">
+    <img src="images/setup_tutorial/select_export_dir.png">
+    <br/>     <br/> </figure>
+
+
+<p style="text-align: left">
+3. Wait for the conversion to complete. This may take a while depending on system specs and file size.
+<br/>
+</p>
+
+<figure style="text-align: left">
+    <img src="images/setup_tutorial/export_csv_waitbar.png">
+    <br/>     <br/> </figure>
+
+
+<p style="text-align: left">
+4. Output files will be saved to the same folder as its associated binary data file. For example:
+<br/>
+</p>
+
+```
+./margo_data
+|
+└── 03-30-2019-17-27-40__Basic_Tracking_1-10_Day1
+    |   03-30-2019-17-27-40__Basic_Tracking_1-10_Day1.mat
+    |
+    └── raw_data
+            03-30-2019-17-27-40__centroid.bin      
+            03-30-2019-17-27-40__centroid_x.csv    
+            03-30-2019-17-27-40__centroid_y.csv    
+            03-30-2019-17-27-40__dropped_frames.bin
+            03-30-2019-17-27-40__dropped_frames.csv
+            03-30-2019-17-27-40__time.bin          
+            03-30-2019-17-27-40__time.csv
+```
+
+### Exporting meta data to JSON
+
+With MATLAB2016b or newer, MARGO meta data can be exported to JavaScript Object Notation (JSON), a language-indendent text file format used to encode Name/Value pairs and nested data structures. All basic numeric and text data contained in the *ExperimentData* object can be stored in a JSON file. To export a file to JSON:
+
+<p style="text-align: left">
+1. From the GUI, select <i>File</i> > <i>export</i> > <i>meta data to .json</i>
+<br/>
+</p>
+
+<figure style="text-align: left">
+    <img src="images/setup_tutorial/file_export_to_csv.png">
+    <br/>     <br/> </figure>
+
+<p style="text-align: left">
+2. Browse to and select the parent folder containing the file(s) to convert. In this example, all <i>ExperimentData</i> objects in the <code>margo_data</code> folder and all of its folders will be exported.
+<br/>
+</p>
+
+<figure style="text-align: left">
+    <img src="images/setup_tutorial/select_export_dir.png">
+    <br/>     <br/> </figure>
+
+<p style="text-align: left">
+3. Output files will be saved to the same folder as its associated <i>ExperimentData</i> object. For example:
+<br/>
+</p>
+
 
 ## Figures
 
