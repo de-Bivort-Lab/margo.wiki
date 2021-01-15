@@ -223,9 +223,9 @@ ensure that the setup process is only necessary once. Here is a helpful
 but non-comprehensive list of things that will help you get the most out
 of MARGO:
 
--   [Behavioral arenas that facilitate ROI detection](https://github.com/de-Bivort-Lab/margo/wiki/Setup-Details#individual-behavioral-arenas)
--   [Bright, diffuse backlighting](https://github.com/de-Bivort-Lab/margo/wiki/Hardware#illumination)
--   [Proper camera configuration](https://github.com/de-Bivort-Lab/margo/wiki/Hardware#camera-configuration)
+-   [Behavioral arenas that facilitate ROI detection](https://github.com/de-Bivort-Lab/margo/wiki/setup-details#individual-behavioral-arenas)
+-   [Bright, diffuse backlighting](https://github.com/de-Bivort-Lab/margo/wiki/hardware#illumination)
+-   [Proper camera configuration](https://github.com/de-Bivort-Lab/margo/wiki/hardware#camera-configuration)
 -   [Tracking parameters customized to your ROIs and tracked objects](https://github.com/de-Bivort-Lab/margo/wiki/Options-and-Parameters#tracking-parameters)
 -   Adjust acquisition rate to avoid over-tracking
 -   [Save your settings to a profile](https://github.com/de-Bivort-Lab/margo/wiki/Setup-Details#saving-settings)
